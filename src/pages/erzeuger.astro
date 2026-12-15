@@ -1,20 +1,62 @@
 ---
 import PublicLayout from '../layouts/PublicLayout.astro';
-import '../styles/grower-service.css';
+import '@fontsource-variable/source-serif-4';
+import '../styles/grower-editorial.css';
 import {existsSync} from 'node:fs';
 const base=import.meta.env.BASE_URL.replace(/\/?$/,'/');
-const photo=existsSync('public/media/grapes.jpg')?base+'media/grapes.jpg':undefined;
+const picture=(file:string)=>existsSync('public/media/'+file)?base+'media/'+file:undefined;
+const landscape=picture('mosel.jpg')||picture('mosel-small.jpg');
+const grapes=picture('grower-grapes.jpg')||picture('grapes.jpg');
+const links=[
+ {title:'Partner werden',description:'Zusammenarbeit anfragen oder Einladung aktivieren.',href:'winzer/registrieren/'},
+ {title:'Winzerportal öffnen',description:'Partien, Rückmeldungen und Betriebsprofil einsehen.',href:'winzer/'}
+];
+const resources=[
+ {title:'Marktnachfrage',description:'Welche Weine werden gesucht?',href:'erzeuger/service/#nachfrage'},
+ {title:'Erlösrechner',description:'Verkaufspreis und Kosten kalkulieren.',href:'erzeuger/service/#erloes'},
+ {title:'Unterlagen und Fragen',description:'Checklisten, Vorlagen und Antworten.',href:'erzeuger/service/#dokumente'}
+];
 ---
-<PublicLayout slug="erzeuger" title="Für Erzeuger" description="Persönliche Weinvermittlung an der Mosel. Wein anbieten, Partner werden oder das Winzerportal öffnen." eyebrow="Weinkommission Porn / Für Erzeuger" heading="Ihr Wein. Unser Netzwerk." lead="Wir bringen Ihre Weinpartien und passende Abnehmer zusammen. Persönlich, diskret und mit Blick auf Ihre Anforderungen." introVariant="growerLanding">
- {photo && <img slot="intro-media" class="grower-hero-photo" src={photo} alt="" width="640" height="400" fetchpriority="high"/>}
- <div slot="intro-actions" class="grower-intro-actions"><a class="re-button re-button-primary" href={base+'erzeuger/partie/'}>Wein anbieten <span aria-hidden="true">→</span></a><a class="re-button re-button-outline" href={base+'winzer/'}>Mein Winzerportal <span aria-hidden="true">↗</span></a></div>
- <section class="g-choices" id="partie" aria-labelledby="g-choices-title"><div class="g-heading"><p class="wp-overline">IHR DIREKTER WEG</p><h2 id="g-choices-title">Wie können wir Ihnen helfen?</h2></div>
- <div class="g-choice-list">
- <a href={base+'erzeuger/partie/'}><span class="g-choice-num">01</span><div><h3>Ich möchte Wein anbieten.</h3><p>Eine verfügbare Partie in wenigen Angaben melden.</p></div><span class="g-choice-arrow" aria-hidden="true">→</span></a>
- <a href={base+'winzer/registrieren/'}><span class="g-choice-num">02</span><div><h3>Ich möchte Partner werden.</h3><p>Eine Zusammenarbeit anfragen oder eine Einladung aktivieren.</p></div><span class="g-choice-arrow" aria-hidden="true">→</span></a>
- <a href={base+'winzer/'}><span class="g-choice-num">03</span><div><h3>Ich bin bereits Partner.</h3><p>Eigene Partien, Betriebsdaten und Rückmeldungen im Demo-Portal einsehen.</p></div><span class="g-choice-arrow" aria-hidden="true">↗</span></a>
- </div></section>
- <section class="g-benefits" aria-labelledby="g-benefit-title"><div><p class="wp-overline">PERSÖNLICHE WEINVERMITTLUNG</p><h2 id="g-benefit-title">Sie machen den Wein. Wir verbinden die passenden Seiten.</h2></div><div class="g-benefit-copy"><p>Ob einzelne Partie oder regelmäßige Vermarktung: Grundlage unserer Zusammenarbeit sind Ihre Anforderungen und die Bedarfe professioneller Abnehmer.</p><ul><li>Ein persönlicher Ansprechpartner für die Abstimmung.</li><li>Partien gezielt nach Menge, Herkunft und Qualität einordnen.</li><li>Weitere Schritte und Rückmeldungen nachvollziehbar organisieren.</li></ul><a href={base+'erzeuger/service/#ablauf'} class="re-link">So funktioniert die Vermittlung →</a></div></section>
- <section class="g-resources" aria-labelledby="g-resource-title"><div class="g-heading"><p class="wp-overline">WISSEN & SERVICE</p><h2 id="g-resource-title">Gut informiert. Gut vorbereitet.</h2></div><div class="g-resource-list"><a href={base+'erzeuger/service/#nachfrage'}><strong>Marktnachfrage</strong><span>Modellbedarfe & Marktinformationen</span><i aria-hidden="true">↗</i></a><a href={base+'erzeuger/service/#erloes'}><strong>Erlös berechnen</strong><span>Mit eigenen Mengen und Preisen</span><i aria-hidden="true">↗</i></a><a href={base+'erzeuger/service/#dokumente'}><strong>Unterlagen & Fragen</strong><span>Downloads, Checklisten und FAQ</span><i aria-hidden="true">↗</i></a></div></section>
- <section class="g-contact-band"><div><p class="wp-overline">IM PERSÖNLICHEN GESPRÄCH</p><h2>Lieber direkt sprechen?</h2><p>Für Fragen zur Zusammenarbeit steht der Kontaktweg in der Präsentation als Simulation bereit.</p></div><a class="re-button re-button-outline" href={base+'erzeuger/service/#kontakt'}>Kontakt & Rückruf <span aria-hidden="true">→</span></a></section>
+<PublicLayout slug="erzeuger" title="Weinvermittlung für Erzeuger" description="Weinpartien an der Mosel anbieten und die Zusammenarbeit mit der Weinkommission Porn vorbereiten." eyebrow="" heading="" lead="" introVariant="growerEditorial">
+ <section slot="intro" class="ge-hero" aria-labelledby="ge-title">
+  <div class="ge-hero-copy">
+   <nav class="ge-crumb" aria-label="Brotkrumennavigation"><a href={base}>Startseite</a><span aria-hidden="true">/</span><span aria-current="page">Für Erzeuger</span></nav>
+   <div class="ge-hero-content" data-ge-enter>
+    <h1 id="ge-title">Weinvermittlung<br class="ge-break"/> für Erzeuger<span class="ge-dot">.</span></h1>
+    <p>Wir verbinden Ihre Fassweinpartien mit dem Bedarf professioneller Abnehmer. Von der Mosel aus, mit persönlicher Abstimmung von Menge, Qualität und Konditionen.</p>
+    <a class="ge-button" href={base+'erzeuger/partie/'}>Wein anbieten <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+    <p class="ge-small">Fünf Grundangaben genügen für die erste Meldung.</p>
+   </div>
+   <div class="ge-hero-foot"><span>Weinkommission Porn</span><span>Mosel · Weinhandel</span></div>
+  </div>
+  <div class:list={['ge-hero-image',{'ge-image-fallback':!landscape}]}>
+   {landscape?<img src={landscape} alt="Weinberge und Moselschleife bei Piesport" width="2023" height="1155" fetchpriority="high" decoding="async"/>:<span class="ge-fallback-type" aria-hidden="true">Mosel.</span>}
+   <span class="ge-photo-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M2 42C16 39 15 26 28 25S46 14 46 2M2 34C12 31 11 19 24 18S38 10 38 2M2 26C8 23 8 12 20 11S30 6 30 2"/></svg></span>
+  </div>
+ </section>
+ <section class="ge-paths" id="partie" aria-labelledby="ge-path-title">
+  <h2 id="ge-path-title">Ihre Zusammenarbeit mit uns.</h2>
+  <div class="ge-path-list">{links.map(l=><a href={base+l.href}><div><strong>{l.title}</strong><p>{l.description}</p></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>)}</div>
+ </section>
+ <section class="ge-story" aria-labelledby="ge-story-title">
+  <div class:list={['ge-story-image',{'ge-image-fallback':!grapes}]}>
+   {grapes?<img src={grapes} alt="Rieslingtrauben an der Mosel" width="636" height="960" loading="lazy" decoding="async"/>:<span class="ge-fallback-type" aria-hidden="true">Riesling.</span>}
+  </div>
+  <div class="ge-story-content">
+   <h2 id="ge-story-title">Von der Weinpartie zur Vermittlung.</h2>
+   <p>Sie geben uns die Eckdaten Ihres Weins. Wir gleichen diese mit den Anforderungen professioneller Abnehmer ab und besprechen mit Ihnen die weiteren Schritte.</p>
+   <ol class="ge-steps">
+    <li><span>1</span><div><strong>Partie melden</strong><p>Rebsorte, Jahrgang, Herkunft und Menge erfassen.</p></div></li>
+    <li><span>2</span><div><strong>Bedarf abgleichen</strong><p>Passende Qualitäten, Bemusterung und Konditionen abstimmen.</p></div></li>
+    <li><span>3</span><div><strong>Abwicklung vereinbaren</strong><p>Lieferfenster, Rückmeldungen und Unterlagen koordinieren.</p></div></li>
+   </ol>
+   <a class="ge-text-link" href={base+'erzeuger/service/#ablauf'}>Vermittlungsablauf ansehen <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+  </div>
+ </section>
+ <section class="ge-resources" aria-labelledby="ge-resources-title">
+  <div><h2 id="ge-resources-title">Wissen für Ihren Betrieb.</h2><p>Marktinformationen und praktische Werkzeuge für Ihre Vermarktung.</p></div>
+  <div class="ge-resource-list">{resources.map(r=><a href={base+r.href}><div><strong>{r.title}</strong><span>{r.description}</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>)}</div>
+ </section>
+ <section class="ge-close" aria-labelledby="ge-close-title"><div><h2 id="ge-close-title">Sprechen wir über Ihren Wein.</h2><p>Für Fragen zu Ihrer Partie oder zur Zusammenarbeit steht der Kontaktweg in der Präsentation als Simulation bereit.</p></div><a class="ge-button" href={base+'erzeuger/service/#kontakt'}>Kontakt & Rückruf <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></section>
+ {(landscape||grapes)&&<p class="ge-credits">Bildnachweise: {landscape&&<><a href="https://commons.wikimedia.org/wiki/File:Piesport2.jpg">Piesport, Rauenstein, CC BY-SA 3.0</a></>}{landscape&&grapes&&' · '}{grapes&&<a href="https://commons.wikimedia.org/wiki/File:Wine_grapes_Mosel_2018_(1).jpg">Rieslingtrauben, Peulle, CC0</a>} · Illustrative Regionalfotografie, keine eigenen Betriebsaufnahmen.</p>}
 </PublicLayout>

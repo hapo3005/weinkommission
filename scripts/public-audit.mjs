@@ -37,3 +37,7 @@ assert.ok(!read('src/pages/erzeuger.astro').includes('<GrowerOffer'));
 assert.ok(read('src/components/GrowerOffer.astro').includes('Weitere Angaben ergänzen (optional)'));
 assert.ok(read('src/pages/winzer.astro').includes('erzeuger/partie/'));
 console.log('Grower service calculation and integration checks passed.');
+
+const growerLanding=read('src/pages/erzeuger.astro');
+for(const link of ['erzeuger/partie/','winzer/registrieren/','winzer/','erzeuger/service/#nachfrage','erzeuger/service/#erloes','erzeuger/service/#dokumente','erzeuger/service/#kontakt'])assert.ok(growerLanding.includes(link),'Missing grower path '+link);
+assert.ok(growerLanding.includes('grower-editorial.css')&&!growerLanding.includes('grower-quick'));

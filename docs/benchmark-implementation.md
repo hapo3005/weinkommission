@@ -56,3 +56,6 @@ Aufgabenorientierter Einstieg, vorhandene Registrierung und Winzerportal verlink
 
 ## Task-first Erzeuger UX
 Öffentliche Landingpage: drei klar getrennte Aufgaben. Eigene Partiemeldungsseite mit fünf fachlichen Grundangaben, direktem Speichern und freiwilliger Detailansicht; vorhandene Demo-Speicherlogik bleibt bestehen. Nachfrage, Rechner, Unterlagen, FAQ und Rückruf auf separater Serviceseite. Portal-Link führt direkt zur Partiemeldung unter Erhalt des Betriebsbezugs. Keine echte Anmeldung oder Übermittlung. Bild nur bei vorhandenem lokalem Asset; Browserabnahme offen.
+
+## Mosel-Editorial / Erzeuger
+Gezielter visueller Umbau nach den öffentlich zugänglichen Taste- und Impeccable-Designregeln; Details in docs/grower-design.md. Unveränderte Demo-Funktionalität, verifizierte Bildquellen, lokale Schriften. Keine visuelle Abnahme behauptet.
