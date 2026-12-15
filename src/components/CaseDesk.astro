@@ -1,0 +1,57 @@
+---
+import '../styles/case-desk.css';
+interface Props {role:'internal'|'grower'|'buyer'|'driver';growerId?:string;compact?:boolean}
+const {role,growerId='',compact=false}=Astro.props;
+const base=import.meta.env.BASE_URL.replace(/\/?$/,'/');
+---
+<section class="cd-desk" data-case-desk data-role={role} data-grower={growerId} data-base={base} aria-label="Gemeinsame Vermittlungsvorgänge">
+ <header><h2>{role==='internal'?'Gemeinsame Vermittlungsvorgänge':role==='grower'?'Meine neuen Vermittlungsvorgänge':role==='buyer'?'Meine neuen Beschaffungsvorgänge':'Neue Abholaufträge'}</h2><p>Lokale Testvorgänge aus der bedarfsübergreifenden Planung. Getrennt von den älteren Modellvorgängen; keine echte Anmeldung oder Übermittlung.</p></header>
+ <div data-cd-list></div><p data-cd-status role="status" class="cd-status"></p>
+ {role==='internal'&&!compact&&<p><a href={base+'cockpit/vermittlung/'}>Zur Vermittlungsplanung</a></p>}
+</section>
+<script>
+import {readCases,saveCases,transitionCase,documentText,states,CASE_KEY} from '../lib/case-workflow.mjs';
+import {demoGrowers,demoRequirement} from '../data/procurement-demo.js';
+import {resolveActiveGrower} from '../lib/demoSession.js';
+const money=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(n);
+const volume=n=>new Intl.NumberFormat('de-DE').format(n)+' l';
+const el=(tag,text='')=>{const a=document.createElement(tag);a.textContent=text;return a;};
+document.querySelectorAll('[data-case-desk]').forEach(root=>{
+ const role=root.dataset.role,base=root.dataset.base,list=root.querySelector('[data-cd-list]'),status=root.querySelector('[data-cd-status]');
+ const grower=role==='grower'?resolveActiveGrower(demoGrowers,location.search,'TEST-001')?.growerId:root.dataset.grower;
+ const buyer=new URLSearchParams(location.search).get('request')||demoRequirement.id;
+ const actionFor=c=>role==='grower'&&c.state==='planned'?'confirm':role==='internal'&&c.state==='confirmed'?'release':role==='driver'&&c.state==='released'?'pickup':role==='buyer'&&c.state==='picked'?'receive':role==='internal'&&c.state==='received'?'settle':null;
+ const labels={confirm:'Partie im Modell bestätigen',release:'Im Modell freigeben',pickup:'Abholung bestätigen',receive:'Empfang bestätigen',settle:'Demo-Abrechnung berechnen'};
+ function render(){
+  list.replaceChildren();let all;
+  try{all=readCases();}catch(e){status.textContent=e.message;return;}
+  const visible=all.filter(c=>role==='internal'?(!grower||c.growerId===grower):role==='grower'?c.growerId===grower:role==='buyer'?c.requirementId===buyer:['released','picked','received','settled'].includes(c.state));
+  if(!visible.length){list.append(el('p','Noch keine gemeinsamen Testvorgänge in dieser Ansicht.'));return;}
+  for(const c of visible){
+   const item=el('details');item.className='cd-case';const summary=el('summary');summary.append(el('strong',c.grape+' '+c.vintage+' · '+volume(c.plannedLiters)),el('span',states[c.state]||c.state));item.append(summary);
+   const inner=el('div');inner.className='cd-inner';const fields=el('dl');
+   for(const [k,v] of [['Referenz',c.id.slice(0,8)],['Partie',c.lotId],['Bedarf',c.requirementId],['Betrieb',role==='buyer'?'Über die Kommission':c.growerName],['Abnehmer',role==='grower'?'Über die Kommission':c.buyer],['Herkunft',c.origin],['Geplant',volume(c.plannedLiters)],['Abgeholt',c.pickedLiters?volume(c.pickedLiters):'Offen'],['Empfangen',c.receivedLiters?volume(c.receivedLiters):'Offen']]){const pair=el('div');pair.append(el('dt',k),el('dd',v));fields.append(pair);}
+   inner.append(fields);
+   if(role==='internal'&&c.settlement){const s=el('p','Warenwert '+money(c.settlement.gross)+' · Provision '+money(c.settlement.commission)+' · rechnerischer Erlös '+money(c.settlement.net)+' (vor Steuern). Keine Rechnung oder Zahlung.');s.className='cd-settlement';inner.append(s);}
+   if(role==='internal'){
+    const links=el('nav');links.className='cd-links';links.setAttribute('aria-label','Demo-Rollen für diesen Vorgang');
+    for(const [label,url] of [['Winzeransicht',base+'winzer/?grower='+encodeURIComponent(c.growerId)+'#gemeinsame-vorgaenge'],['Abnehmeransicht',base+'abnehmer/?request='+encodeURIComponent(c.requirementId)+'#gemeinsame-vorgaenge'],['Fahreransicht',base+'fahrer/#gemeinsame-vorgaenge']]){const a=el('a',label);a.href=url;links.append(a);}inner.append(links);
+   }
+   if(['released','picked','received','settled'].includes(c.state)&&['internal','driver'].includes(role)){const btn=el('button','Transportentwurf herunterladen');btn.type='button';btn.className='cd-secondary';btn.addEventListener('click',()=>{const u=URL.createObjectURL(new Blob([documentText(c)],{type:'text/plain;charset=utf-8'}));const a=el('a');a.href=u;a.download='transportentwurf-'+c.id.slice(0,8)+'-DEMO.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);});inner.append(btn);}
+   const action=actionFor(c);
+   if(action){
+    const form=el('form');form.className='cd-form';form.dataset.cdAction=action;
+    const field=(title,name,value,type='number')=>{const label=el('label',title),input=el('input');input.name=name;input.type=type;if(type==='checkbox')input.required=true;else{input.value=String(value);input.required=true;input.min='0';input.step='any';}label.append(input);form.append(label);return input;};
+    if(action==='release'){field('Modellpreis (€/l)','price',0.8);field('Modellprovision (%)','fee',2.5);field('Analytik, Konditionen und Lieferfähigkeit im Testfall geprüft','checked','', 'checkbox');}
+    if(action==='pickup'||action==='receive'){const i=field(action==='pickup'?'Tatsächlich abgeholte Liter':'Tatsächlich empfangene Liter','liters',action==='pickup'?c.plannedLiters:c.pickedLiters);i.min='1';i.step='1';i.max=String(action==='pickup'?c.plannedLiters:c.pickedLiters);}
+    const btn=el('button',labels[action]);btn.type='submit';btn.className='cd-primary';form.append(btn);
+    form.addEventListener('submit',event=>{event.preventDefault();try{const current=readCases();const found=current.find(x=>x.id===c.id);if(!found||actionFor(found)!==action)throw Error('Vorgang hat sich geändert.');const data=new FormData(form);const next=transitionCase(found,action,{price:Number(data.get('price')),fee:Number(data.get('fee')),checked:data.get('checked')==='on',liters:Number(data.get('liters'))});saveCases(current.map(x=>x.id===c.id?next:x));render();status.textContent='Lokal gespeichert: '+states[next.state];const updated=list.querySelector('[data-case-id="'+CSS.escape(c.id)+'"]');if(updated){updated.open=true;updated.querySelector('summary')?.focus();}}catch(e){status.textContent=e.message;}});
+    inner.append(form);
+   }
+   if(role==='internal'){const hist=el('details');hist.append(el('summary','Verlauf'),...c.events.map(event=>el('p',new Date(event.at).toLocaleString('de-DE')+' · '+states[event.state])));inner.append(hist);}
+   item.dataset.caseId=c.id;item.append(inner);list.append(item);
+  }
+ }
+ render();window.addEventListener('storage',event=>{if(event.key===CASE_KEY)render();});document.addEventListener('wp-cases-changed',render);
+});
+</script>

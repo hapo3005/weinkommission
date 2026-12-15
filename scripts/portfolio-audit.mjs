@@ -12,3 +12,12 @@ assert.equal(planPortfolio([{...req,supplierGroup:'X'}],[lot]).totalPlanned,0);
 assert.throws(()=>planPortfolio([req,req],[lot]));assert.throws(()=>planPortfolio([req],[lot,lot]));assert.throws(()=>planPortfolio([{...req,targetVolume:NaN}],[lot]));
 assert.ok(portfolioCsv(planPortfolio([req],[lot])).includes("'=Test"));
 console.log('Portfolio planning: conservation, priority, eligibility, no-split, duplicate rejection and CSV safety passed.');
+
+import {caseFromAllocation,transitionCase,remainingInputs,documentText,marketSummary} from '../src/lib/case-workflow.mjs';
+const a=planPortfolio([req],[lot]).plans[0].allocations[0];
+let c=caseFromAllocation(req,a,[],[lot]);assert.equal(c.state,'planned');
+assert.throws(()=>caseFromAllocation(req,a,[c],[lot]));
+assert.equal(remainingInputs([req,b],[lot],[c]).rows[0].availableVolume,30);
+assert.equal(remainingInputs([req,b],[lot],[c]).requirements.length,1);
+assert.throws(()=>transitionCase(c,'pickup',{liters:70}));c=transitionCase(c,'confirm');assert.throws(()=>transitionCase(c,'release',{price:0.8,fee:2.5}));c=transitionCase(c,'release',{price:0.8,fee:2.5,checked:true});assert.match(documentText(c),/NICHT ALS WEINBEGLEITDOKUMENT/);assert.throws(()=>transitionCase(c,'pickup',{liters:71}));c=transitionCase(c,'pickup',{liters:70});c=transitionCase(c,'receive',{liters:70});c=transitionCase(c,'settle');assert.deepEqual(c.settlement,{gross:56,commission:1.4,net:54.6});assert.throws(()=>transitionCase({...c,state:'received',receivedLiters:69},'settle'));assert.equal(marketSummary([lot],[req])[0].available,100);
+console.log('Shared workflow: stock deduction, sequence, quality approval, deviations, draft and commission tested.');

@@ -14,3 +14,5 @@ Präsentationsdaten in src/data/presentation-demo.ts sind FIKTIV. Die Demo ist �
 - [ ] FAQ, Erzeugnisarten, Gebühren, Zahlungs-/Transportmodalitäten und Rückrufweg bestätigen.
 
 - [ ] Portfolio-Mengenplanung: serverseitige transaktionale Reservierungen, Nebenläufigkeit, verbindliche fachliche Freigabe, Analytik-Grenzwerte, Termin-/Preisprüfung sowie Integration in Transport, Begleitdokument und Abrechnung. Die aktuelle Demo verhindert Mehrfachzuordnung nur innerhalb eines berechneten Portfolios, nicht über getrennte Einzelbedarfsansichten hinweg.
+
+- [ ] Gemeinsame Demo-Vorgänge: lokale browserbasierte Zustände durch echte rollenbasierte Autorisierung, transaktionale Datenhaltung, unveränderbare Historie, Mengenabweichungsworkflow und rechtlich geprüfte Transportdokumente/Abrechnung ersetzen. Bestehende Einzelbedarfsansichten sind weiterhin getrennte Modellabläufe. Keine echte Rechnung, keine amtliche Dokumentfreigabe. Modellpreise vor Produktion entfernen.

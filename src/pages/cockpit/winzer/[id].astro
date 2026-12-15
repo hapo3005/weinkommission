@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import CaseDesk from '../../../components/CaseDesk.astro';
 import RoleContextBar from '../../../components/RoleContextBar.astro';
 import '../../../styles/cockpit.css';
 import '../../../styles/winzerprofil.css';
@@ -332,7 +333,8 @@ const profileStatusClass =
         </div>
         <button class="primary-button" type="button" data-close-contact>Schließen</button>
       </dialog>
-    </main>
+    <div id="gemeinsame-vorgaenge"><CaseDesk role="internal" growerId={grower.growerId} compact={true}/></div>
+</main>
   </div>
 
   <script>

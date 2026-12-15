@@ -140,6 +140,18 @@ try{
    const downloadPromise=page.waitForEvent('download');await page.locator('[data-vp-export]').click();const download=await downloadPromise;assert.equal(download.suggestedFilename(),'vermittlung-plan-demo.csv');
    await page.locator('[data-vp-reset]').click();assert.notEqual(await page.locator('[data-vp-needs] button').first().getAttribute('data-vp-need'),'PORTFOLIO-B');
   });
+  await check('Gemeinsamer Vermittlungsvorgang @'+width,async()=>{
+   await page.goto(url('cockpit/vermittlung/'),{waitUntil:'networkidle'});
+   await page.locator('[data-vp-create]').first().click();
+   const c=await page.evaluate(()=>JSON.parse(localStorage.getItem('wp-demo-portfolio-cases-v1')||'[]')[0]);assert.ok(c?.id);
+   await page.goto(url('winzer/?grower='+encodeURIComponent(c.growerId)+'#gemeinsame-vorgaenge'),{waitUntil:'networkidle'});
+   await page.locator('[data-case-id="'+c.id+'"]>summary').click();await page.locator('[data-cd-action=confirm] button').click();
+   await page.goto(url('cockpit/vermittlung/#gemeinsame-vorgaenge'),{waitUntil:'networkidle'});await page.locator('[data-case-id="'+c.id+'"]>summary').click();await page.locator('[data-cd-action=release] input[type=checkbox]').check();await page.locator('[data-cd-action=release] button').click();
+   await page.goto(url('fahrer/#gemeinsame-vorgaenge'),{waitUntil:'networkidle'});await page.locator('[data-case-id="'+c.id+'"]>summary').click();await page.locator('[data-cd-action=pickup] button').click();
+   await page.goto(url('abnehmer/?request='+encodeURIComponent(c.requirementId)+'#gemeinsame-vorgaenge'),{waitUntil:'networkidle'});await page.locator('[data-case-id="'+c.id+'"]>summary').click();await page.locator('[data-cd-action=receive] button').click();
+   await page.goto(url('cockpit/vermittlung/#gemeinsame-vorgaenge'),{waitUntil:'networkidle'});await page.locator('[data-case-id="'+c.id+'"]>summary').click();await page.locator('[data-cd-action=settle] button').click();
+   const done=await page.evaluate(id=>JSON.parse(localStorage.getItem('wp-demo-portfolio-cases-v1')||'[]').find(x=>x.id===id),c.id);assert.equal(done.state,'settled');assert.equal(done.receivedLiters,done.plannedLiters);assert.ok(done.settlement.commission>0);
+  });
   await check('Herkunft / Tastatur @'+width,async()=>{
    await page.goto(url('herkunft/'),{waitUntil:'networkidle'});
    const button=page.locator('[data-region=saar]');await button.focus();await page.keyboard.press('Enter');

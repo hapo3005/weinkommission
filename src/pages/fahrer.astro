@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CaseDesk from '../components/CaseDesk.astro';
 import RoleContextBar from '../components/RoleContextBar.astro';
 import '../styles/external-roles.css';
 import '../styles/brand-final.css';
@@ -145,7 +146,8 @@ const first = assignments[0];
           </div>
         </div>
       </section>
-    </main>
+    <div id="gemeinsame-vorgaenge"><CaseDesk role="driver" compact={true}/></div>
+</main>
   </div>
 
   <script>

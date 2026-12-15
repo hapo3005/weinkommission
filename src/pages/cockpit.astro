@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CaseDesk from '../components/CaseDesk.astro';
 import RoleContextBar from '../components/RoleContextBar.astro';
 import '../styles/cockpit.css';
 import '../styles/cockpit-home.css';
@@ -232,7 +233,8 @@ const dateLabel = new Intl.DateTimeFormat('de-DE', {
           <a href={`${base}cockpit/begleitdokument/`}><strong>Begleitdokumente</strong><small>Dokumentdaten prüfen und vorbereiten</small></a>
         </div>
       </section>
-    </main>
+    <div id="gemeinsame-vorgaenge"><CaseDesk role="internal" compact={true}/></div>
+</main>
   </div>
 
   <script>
