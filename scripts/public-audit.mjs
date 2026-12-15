@@ -41,3 +41,12 @@ console.log('Grower service calculation and integration checks passed.');
 const growerLanding=read('src/pages/erzeuger.astro');
 for(const link of ['erzeuger/partie/','winzer/registrieren/','winzer/','erzeuger/service/#nachfrage','erzeuger/service/#erloes','erzeuger/service/#dokumente','erzeuger/service/#kontakt'])assert.ok(growerLanding.includes(link),'Missing grower path '+link);
 assert.ok(growerLanding.includes('grower-editorial.css')&&!growerLanding.includes('grower-quick'));
+
+// Prevent decorative CTA artwork and artificial heading counters from returning.
+const homeActions=home.match(/<div class="re-actions">([\s\S]*?)<\/div>/)?.[1]||'';
+assert.ok(homeActions.includes('Wein anbieten')&&homeActions.includes('Wein beschaffen'));
+assert.ok(!/<svg\b|[→↗←↓↑›»]/u.test(homeActions),'Decorative home CTA arrows');
+for(const path of ['src/pages/index.astro','src/pages/erzeuger.astro','src/pages/erzeuger/service.astro','src/pages/winzer/profil.astro','src/pages/cockpit/begleitdokument.astro','src/components/ServiceHub.astro','src/components/TradeProcess.astro']){
+ const s=read(path);assert.ok(!/<(?:p|span|strong)\b[^>]*>\s*0[1-9]\s*[\/·]\s*/u.test(s),'Decorative heading number: '+path);}
+assert.ok(!read('src/pages/cockpit/begleitdokument.astro').includes('<span>01</span>'),'Decorative document workflow number');
+console.log('Editorial reduction source checks passed.');

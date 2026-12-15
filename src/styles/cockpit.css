@@ -688,3 +688,6 @@ html,body{max-width:100%;overflow-x:hidden}
 .side-nav a.active{background:#faf9f5;color:#12191d;border-left:4px solid #bcd63f}
 .side-nav a.active .nav-icon{color:#bcd63f}
 .primary-button{background:#35545e;color:#fff}
+
+/* Document workflow: explicit task names, no decorative section numbers. */
+.workflow-step{grid-template-columns:minmax(0,1fr);gap:5px;padding:14px;min-height:60px}.workflow-step strong{font-size:14px;font-weight:650}.workflow-step small{font-size:12px;letter-spacing:0;text-transform:none}

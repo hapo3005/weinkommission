@@ -36,7 +36,6 @@ const values = [
  {icon:'leaf',title:'Effizient',text:'Von der Anfrage bis zur Vermittlung'}
 ];
 const icons: Record<string,string> = {
- arrow:'<path d="M5 12h14m-6-6 6 6-6 6"/>',
  chevron:'<path d="m6 9 6 6 6-6"/>',
  user:'<circle cx="12" cy="8" r="3.5"/><path d="M4.5 21v-2a7.5 7.5 0 0 1 15 0v2"/>',
  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/><circle cx="9" cy="7" r="4"/>',
@@ -93,7 +92,7 @@ const credits = [
           <p class="re-kicker">Weinvermittlung aus der Mosel</p>
           <h1 id="re-headline">Wir bringen Weine in den richtigen Markt.</h1>
           <p>Wir verbinden Weinpartien und konkrete Bedarfe. Persönlich, diskret und mit Blick auf Qualität, Herkunft und Menge.</p>
-          <div class="re-actions"><a class="re-button re-button-primary" href={base+"erzeuger/"}>Wein anbieten </a><a class="re-button re-button-outline" href={base+"weinbeschaffung/"}>Wein beschaffen </a></div>
+          <div class="re-actions"><a class="re-button re-button-primary" href={base+"erzeuger/"}>Wein anbieten</a><a class="re-button re-button-outline" href={base+"weinbeschaffung/"}>Wein beschaffen</a></div>
         </div>
         
       </div>
@@ -105,7 +104,7 @@ const credits = [
       {sections.map((s,i)=><a class="re-card" href={base+s.url}>{localMedia(s.asset) && <img src={localMedia(s.asset)} alt="" width="640" height="400" loading="lazy" decoding="async" style={'object-position:'+s.position}/>}<div class="re-card-copy"><span>{s.label}</span><h2>{s.heading}</h2><p>{s.text}</p></div></a>)}
     </div></section>
     <div class="re-content"><PitchProfile />
-      <section id="erzeuger" class="re-info re-trade-info"><div><h2>Wein anbieten</h2><p>Von der ersten Einordnung bis zur Abstimmung mit einem passenden Abnehmer: Entscheidend sind die Eigenschaften Ihrer Partie und ein klar umrissenes Vermarktungsziel.</p><div class="re-detail-grid"><div><strong>Partie erfassen</strong><p>Rebsorte, Jahrgang, Herkunft, Qualität und verfügbare Menge.</p></div><div><strong>Markt abgleichen</strong><p>Passende Bedarfe, Rahmenbedingungen und Abstimmung von Proben.</p></div><div><strong>Vermittlung</strong><p>Die nächsten Schritte zwischen den Geschäftspartnern klären.</p></div></div><a class="re-link" href={base+"erzeuger/"}>Leistungen für Erzeuger im Detail</a><br/><a class="re-link" href="#kontakt" data-intent="anbieten">Wein anbieten </a></div></section>
+      <section id="erzeuger" class="re-info re-trade-info"><div><h2>Wein anbieten</h2><p>Von der ersten Einordnung bis zur Abstimmung mit einem passenden Abnehmer: Entscheidend sind die Eigenschaften Ihrer Partie und ein klar umrissenes Vermarktungsziel.</p><div class="re-detail-grid"><div><strong>Partie erfassen</strong><p>Rebsorte, Jahrgang, Herkunft, Qualität und verfügbare Menge.</p></div><div><strong>Markt abgleichen</strong><p>Passende Bedarfe, Rahmenbedingungen und Abstimmung von Proben.</p></div><div><strong>Vermittlung</strong><p>Die nächsten Schritte zwischen den Geschäftspartnern klären.</p></div></div><a class="re-link" href={base+"erzeuger/"}>Leistungen für Erzeuger im Detail</a><br/><a class="re-link" href="#kontakt" data-intent="anbieten">Wein anbieten</a></div></section>
       <section id="abnehmer" class="re-info re-trade-info"><div><h2>Wein beschaffen</h2><p>Ein präzises Beschaffungsprofil ist die Grundlage für einen passenden Marktpartner. Definieren Sie Qualität, Menge und Lieferfenster, bevor einzelne Partien bewertet werden.</p><div class="re-detail-grid"><div><strong>Bedarf definieren</strong><p>Menge, Rebsorte, Jahrgang und Qualitätsanforderungen.</p></div><div><strong>Auswahl vorbereiten</strong><p>Herkunft, Analytik und Bemusterung abstimmen.</p></div><div><strong>Abwicklung klären</strong><p>Liefertermine und kaufmännische Bedingungen vereinbaren.</p></div></div><a class="re-link" href={base+"weinbeschaffung/"}>Leistungen für Abnehmer im Detail</a><br/><a class="re-link" href="#kontakt" data-intent="suchen">Bedarf besprechen </a></div></section>
       <section class="re-info wp-process-section" id="ablauf"><div><h2>Von der Partie zur passenden Verbindung.</h2><TradeProcess /></div></section><ServiceHub /><section id="markt" class="re-info re-market-editorial"><div><h2>Die Mosel im Blick.</h2><p>Die Erntemengen geben Orientierung zur Angebotsseite, ersetzen aber keine aktuelle Bewertung einzelner Weinpartien.</p><MarketFigure /><a class="re-link" href={base+"markt/"}>Zum Marktüberblick und den Quellen</a><br/><a class="re-link" href={base+"marktarchiv/"}>Berichte und Quellen im Archiv</a></div></section>
       <section id="unternehmen" class="re-info re-company-editorial"><div><h2>Über die Weinkommission</h2><p>Die Weinkommission Porn verbindet Erzeuger und professionelle Abnehmer. Ihr Arbeitsraum ist die Mosel: Herkunft, Qualität und Verfügbarkeit treffen hier auf die Anforderungen des Weinhandels.</p><p>Persönliche Abstimmung und vertraulicher Umgang mit geschäftlichen Informationen stehen im Mittelpunkt.</p><a class="re-link" href={base+"unternehmen/"}>Unternehmen und Arbeitsweise</a></div></section>

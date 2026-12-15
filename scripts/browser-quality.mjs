@@ -42,7 +42,7 @@ try{
     assert.equal(r?.status(),200);
     await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode().catch(()=>{});}));});
     await page.screenshot({path:join(out,name+'.png'),fullPage:true,animations:'disabled',timeout:30000});
-    if(route==='erzeuger/')await page.screenshot({path:join(out,name+'-viewport.png'),animations:'disabled',timeout:30000});
+    if(route===''||route==='erzeuger/')await page.screenshot({path:join(out,name+'-viewport.png'),animations:'disabled',timeout:30000});
     const layout=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,broken:[...document.images].filter(i=>i.getClientRects().length&&(!i.complete||!i.naturalWidth)).map(i=>i.currentSrc||i.src),h1:document.querySelectorAll('h1').length,links:[...document.querySelectorAll('a[href]')].map(a=>a.href)}));
     if(layout.scrollWidth>layout.viewport+2)fail(scope,'Horizontal overflow '+layout.scrollWidth+' > '+layout.viewport);
     if(layout.h1!==1)fail(scope,'Expected exactly one h1; got '+layout.h1);
@@ -53,6 +53,33 @@ try{
      for(const sel of ['.ge-hero-image img','.ge-story-image img']){
       if(await page.locator(sel).count()!==1)fail(scope,'Required editorial photo missing: '+sel);
      }
+    }
+    // Design regression check: text labels only, no decorative arrows or section counters.
+    const ornament=await page.evaluate(()=>{
+      const violations=[];
+      const visible=el=>el.getClientRects().length>0&&getComputedStyle(el).visibility!=='hidden'&&getComputedStyle(el).display!=='none';
+      const glyph=/[→↗←↓↑›»]/u;
+      for(const el of document.querySelectorAll('a,button,summary,h1,h2,h3,.overline,.eyebrow,.re-eyebrow,.wp-overline,.ed-label,.portal2-eyebrow,.card-label')){
+        if(!visible(el))continue;
+        const t=(el.innerText||'').trim();
+        if(glyph.test(t))violations.push('Decorative arrow: '+t.slice(0,100));
+        if(/^0[1-9]\s*[\/·]\s*/u.test(t))violations.push('Decorative counter: '+t.slice(0,100));
+        if(el.matches('.re-actions .re-button,.ge-button')&&el.querySelector('svg'))violations.push('CTA contains SVG: '+t);
+        for(const pseudo of ['::before','::after']){
+          const value=getComputedStyle(el,pseudo).content;
+          if(glyph.test(value))violations.push('Decorative pseudo-element: '+t.slice(0,100));
+        }
+      }
+      return [...new Set(violations)].slice(0,20);
+    });
+    for(const o of ornament)fail(scope,o);
+    if(route===''){
+      const ctas=page.locator('.re-actions .re-button');
+      assert.equal(await ctas.count(),2,'Home primary actions missing');
+      assert.deepEqual((await ctas.allTextContents()).map(s=>s.trim()),['Wein anbieten','Wein beschaffen']);
+      assert.equal(await ctas.locator('svg').count(),0,'Home primary actions must be text only');
+      const revision=await page.locator('meta[name=wp-build]').getAttribute('content');
+      if(process.env.GITHUB_SHA)assert.equal(revision,process.env.GITHUB_SHA,'Unexpected build revision');
     }
     const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
     await writeFile(join(out,name+'-axe.json'),JSON.stringify(axe.violations,null,2));
