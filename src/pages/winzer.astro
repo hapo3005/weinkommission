@@ -116,7 +116,7 @@ const base = import.meta.env.BASE_URL;
           <div><p class="portal2-eyebrow">Meine Partien</p><h2>Aktuell bei der Kommission hinterlegt.</h2></div>
           <div class="lot-section-actions">
             <small>Eine Partie beschreibt einen konkreten Wein. Ihr Betriebsprofil bleibt davon getrennt.</small>
-            <button type="button" class="portal2-secondary" data-open-lot>Neue Partie melden +</button>
+            <a class="portal2-secondary" data-detailed-offer href={`${base}erzeuger/#partie`}>Partie ausführlich melden +</a><button type="button" class="portal2-secondary" data-open-lot>Schnellmeldung</button>
           </div>
         </div>
         <div class="portal2-lots" data-portal-lots></div>
@@ -238,6 +238,7 @@ const base = import.meta.env.BASE_URL;
     setText('[data-portal-business]', grower.growerName);
     setText('[data-portal-place]', grower.place);
     setText('[data-portal-id]', grower.growerId);
+    const detailed=document.querySelector('[data-detailed-offer]');if(detailed)detailed.href=import.meta.env.BASE_URL+'erzeuger/?grower='+encodeURIComponent(grower.growerId)+'#partie';
     document.querySelectorAll('[data-profile-route]').forEach(link => {
       link.href = import.meta.env.BASE_URL + 'winzer/profil/?grower=' + encodeURIComponent(grower.growerId);
     });
@@ -317,6 +318,7 @@ const base = import.meta.env.BASE_URL;
     }
 
     const lotRowsById = new Map(growerRows.map(row => [row.lotId, row]));
+    const safeText = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const lotsEl = document.querySelector('[data-portal-lots]');
     lotsEl.innerHTML = lots.map(lot => {
       const row = lotRowsById.get(lot.lotId);
@@ -328,7 +330,7 @@ const base = import.meta.env.BASE_URL;
         : 'verfügbar';
       return `
         <article>
-          <div><strong>${lot.lotId}</strong><small>${lot.vintage} ${lot.grape} · ${lot.origin}</small></div>
+          <div><strong>${safeText(lot.lotId)}</strong><small>${safeText(lot.vintage)} ${safeText(lot.grape)} · ${safeText(lot.origin)}</small></div>
           <div><span>Verfügbar</span><strong>${formatLiters(lot.availableVolume)}</strong></div>
           <div><span>Zugeordnet</span><strong>${row?.allocatedVolume > 0 ? formatLiters(row.allocatedVolume) : '—'}</strong></div>
           <em>${status}</em>

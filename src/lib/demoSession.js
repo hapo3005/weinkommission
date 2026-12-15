@@ -197,3 +197,12 @@ export function buildDemoWorkingRows(demoRows, demoGrowers) {
     };
   });
 }
+
+// Remove only a locally created demo lot; never touches seed data or actual records.
+export function removeCustomLot(growerId,lotId){
+ const all=getAllCustomLots();
+ all[growerId]=(all[growerId]||[]).filter(lot=>lot.lotId!==lotId);
+ localStorage.setItem(CUSTOM_LOTS_KEY,JSON.stringify(all));
+ const responses=getAllGrowerResponses();
+ if(responses[growerId]){responses[growerId]=responses[growerId].filter(r=>r.lotId!==lotId);localStorage.setItem(RESPONSES_KEY,JSON.stringify(responses));}
+}

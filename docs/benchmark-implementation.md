@@ -50,3 +50,6 @@ Reference principles, not copied layouts or a claimed measured competitor rankin
 - Explicitly labelled fictional metrics, chronology, role placeholders, case studies, price series and portal fixtures in `src/data/presentation-demo.ts`. No real customer testimonials or implied endorsements.
 - Dedicated interactive partner simulation: browse and filter offers, switch to needs, match two Riesling lots to a model need, simulate completion and reset. No actual transactions/authentication.
 - Existing public site is reachable on GitHub Pages despite noindex; demo notice appears on BaseLayout. Noindex is not access control. Replace/remove all fixtures and the presentation routes before production, verify all facts, contact details, photographs and legal information; implement actual auth and backend. Keep actual public statistics separate from simulated price series. Visual acceptance remains pending.
+
+## Erzeugerservice – 15.12.2026
+Aufgabenorientierter Einstieg, vorhandene Registrierung und Winzerportal verlinkt; detaillierte 2-Schritt-Partiemeldung mit gemeinsamem Demo-LocalStorage, lokale Bearbeitung/Rückzug, Beispielnachfrage, Erlösrechner, Downloads, 13 FAQs, simulierter Rückruf. Analysedatei: nur lokaler Dateiname, kein echter Upload. Die simulierte Verarbeitung enthält keine echte Übermittlung, Zahlungsabwicklung, Authentifizierung oder Vertragswirkung.

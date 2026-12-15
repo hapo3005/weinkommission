@@ -9,3 +9,6 @@ Präsentationsdaten in src/data/presentation-demo.ts sind FIKTIV. Die Demo ist �
 - [ ] Impressum, Datenschutz, Bildlizenzen, Logo und Markenrichtlinien freigeben.
 - [ ] Browser-, Mobil-, Tastatur-, Barrierefreiheits-, Sicherheits- und Performanceprüfung.
 - [ ] Erst nach Freigabe Demo-Hinweise und Indexierungsschutz ändern.
+
+- [ ] Erzeuger-Partiemeldung: Demo-LocalStorage durch authentifizierte, serverseitig validierte API ersetzen; Änderungs-/Rückzugsregeln, Dateiupload, Partnerrechte und Einwilligungen prüfen. Keine echten Daten in Demo-Formularen.
+- [ ] FAQ, Erzeugnisarten, Gebühren, Zahlungs-/Transportmodalitäten und Rückrufweg bestätigen.

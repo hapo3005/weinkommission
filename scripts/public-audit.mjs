@@ -24,3 +24,12 @@ for(const f of ['src/data/presentation-demo.ts','src/pages/partner-demo.astro','
 assert.ok(read('src/layouts/BaseLayout.astro').includes('Präsentationsdemo'));
 assert.ok(read('src/pages/partner-demo.astro').includes('keine Speicherung'));
 assert.ok(read('src/components/PitchProfile.astro').includes('keine bestätigten Unternehmenszahlen'));
+
+const {quantityInLiters,growerRevenue,validGrape}=await import('../src/lib/grower-service.mjs');
+assert.equal(quantityInLiters(250,'hl'),25000);
+assert.throws(()=>quantityInLiters(0,'l'));
+assert.equal(growerRevenue({quantity:250,unit:'hl',price:80,priceUnit:'hl',fee:2.5,cost:0}).net,19500);
+assert.equal(validGrape('Müller-Thurgau'),true);assert.equal(validGrape('<script>'),false);
+assert.ok(read('src/components/GrowerOffer.astro').includes('addCustomLot(lot)'));
+assert.ok(read('src/pages/erzeuger.astro').includes('GrowerRevenue'));
+console.log('Grower service calculation and integration checks passed.');
