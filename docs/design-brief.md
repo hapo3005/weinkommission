@@ -167,3 +167,7 @@ Das Wort „PORN“ soll an kritischen digitalen Touchpoints nie ohne eindeutige
 ## Visual Gate
 
 Vor Coding müssen **drei echte High-Fidelity Visual Targets** erstellt und miteinander verglichen werden. Erst nach Auswahl und Freigabe beginnt der Build.
+
+
+## Aktualisierung 15.12.2026
+Die neuere, vom Auftraggeber gewählte Corporate Identity in `brand-colors.md` ersetzt den früheren Abschnitt Farbsystem. Der aktuelle Referenzentwurf mit Bildmarke, Hero und drei Geschäftsbereichen ist die maßgebliche visuelle Grundlage.

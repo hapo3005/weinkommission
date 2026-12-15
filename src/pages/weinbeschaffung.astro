@@ -1,0 +1,10 @@
+---
+import PublicLayout from '../layouts/PublicLayout.astro';
+import InquiryDraft from '../components/InquiryDraft.astro';
+---
+<PublicLayout slug="weinbeschaffung" title="Wein beschaffen" description="Bedarf und Qualitätsanforderungen für die professionelle Weinbeschaffung vorbereiten." eyebrow="02 / Für Abnehmer" heading="Weinbeschaffung mit klaren Anforderungen." lead="Mengen, Qualitäten und Lieferfenster müssen zusammenpassen. Ein konkretes Bedarfsprofil ermöglicht es, passende Weinpartien gezielt einzuordnen.">
+<section class="re-public-section"><h2>Das Beschaffungsprofil</h2><ul><li>Zielmenge, Rebsorte oder Weintyp und gewünschter Jahrgang</li><li>Herkunfts- und Qualitätsanforderungen</li><li>Analytische und sensorische Vorgaben</li><li>Gewünschtes Lieferfenster und Anforderungen an die Abwicklung</li></ul></section>
+<section class="re-public-section"><h2>Von der Auswahl zur Abstimmung</h2><p>Bei der Vermittlung werden passende Angebote und Bedarfe gegenübergestellt. Vor einer geschäftlichen Einigung sind insbesondere die Prüfung der Partie, gegebenenfalls die Bemusterung sowie die kaufmännischen Rahmenbedingungen zu klären.</p></section>
+<section class="re-public-section"><h2>Bedarf vorbereiten</h2><InquiryDraft /></section>
+</PublicLayout>
+<script>const kind=document.querySelector<HTMLSelectElement>('#inquiry-kind');if(kind)kind.value='bedarf';</script>

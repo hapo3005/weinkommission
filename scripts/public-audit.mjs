@@ -1,0 +1,11 @@
+import {readFileSync,existsSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const read=p=>readFileSync(p,'utf8');
+const home=read('src/pages/index.astro'),css=read('src/styles/relaunch-home.css');
+for(const color of ['#0B3149','#8A97A1','#F26422','#DDE4E8'])assert.ok(css.includes(color),'Missing brand color '+color);
+for(const page of ['erzeuger','weinbeschaffung','markt','unternehmen','en'])assert.ok(existsSync('src/pages/'+page+'.astro'),'Missing public page '+page);
+assert.ok(home.includes('InquiryDraft'),'Inquiry component missing');
+assert.ok(read('src/components/InquiryDraft.astro').includes("Es wurde nichts versendet"),'Missing local-only notice');
+assert.ok(read('src/layouts/BaseLayout.astro').includes('noindex,nofollow,noarchive'),'Preview indexing protection missing');
+assert.ok(!home.includes('cockpit/'),'Public homepage links to internal demo');
+console.log('Public structural checks passed. Browser, security and accessibility audit still required.');

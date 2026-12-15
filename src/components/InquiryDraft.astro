@@ -1,0 +1,37 @@
+<section class="inquiry-panel" aria-labelledby="inquiry-title">
+ <h3 id="inquiry-title">Vermittlungsanfrage vorbereiten</h3>
+ <p class="inquiry-help">Erstellen Sie eine strukturierte Anfrage. Die Angaben bleiben bis zum Kopieren oder lokalen Speichern in Ihrem Browser; es erfolgt kein Versand und keine serverseitige Speicherung.</p>
+ <div class="inquiry-grid">
+  <label for="inquiry-kind">Anliegen<select id="inquiry-kind"><option value="angebot">Wein anbieten</option><option value="bedarf">Wein beschaffen</option></select></label>
+  <label for="inquiry-grape">Rebsorte / Weintyp<input id="inquiry-grape" maxlength="100" placeholder="z. B. Riesling" required /></label>
+  <label for="inquiry-year">Jahrgang<input id="inquiry-year" maxlength="40" placeholder="z. B. 2026" /></label>
+  <label for="inquiry-volume">Menge in Litern<input id="inquiry-volume" type="number" min="1" max="1000000000" step="1" placeholder="z. B. 25000" required /></label>
+  <label for="inquiry-origin">Herkunft<input id="inquiry-origin" maxlength="100" placeholder="z. B. Mosel" /></label>
+  <label for="inquiry-time">Verfügbarkeit / Lieferfenster<input id="inquiry-time" maxlength="100" placeholder="z. B. ab Januar" /></label>
+  <label class="inquiry-wide" for="inquiry-notes">Qualität und weitere Anforderungen<textarea id="inquiry-notes" maxlength="2000" rows="3" placeholder="Optional; keine vertraulichen Personen- oder Vertragsdaten eingeben."></textarea></label>
+ </div>
+ <div class="inquiry-actions"><button type="button" id="inquiry-create">Entwurf erstellen</button><button type="button" id="inquiry-copy" disabled>Text kopieren</button><button type="button" id="inquiry-download" disabled>Als Textdatei speichern</button></div>
+ <p id="inquiry-status" role="status" aria-live="polite"></p>
+ <label id="inquiry-output-label" for="inquiry-output" hidden>Ihr Entwurf (bearbeitbar)</label><textarea id="inquiry-output" rows="9" hidden></textarea>
+</section>
+<style>
+.inquiry-panel{background:#f5f7f8;border:1px solid #dde4e8;padding:clamp(16px,3vw,28px);border-radius:8px}.inquiry-panel h3{margin:0 0 10px;font-size:21px;letter-spacing:-.025em}.inquiry-help{font-size:14px!important}.inquiry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}.inquiry-panel label{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:650}.inquiry-panel input,.inquiry-panel select,.inquiry-panel textarea{width:100%;min-width:0;background:#fff;color:#0b3149;border:1px solid #8a97a1;border-radius:4px;padding:10px;font:inherit;min-height:44px}.inquiry-panel textarea{resize:vertical}.inquiry-wide{grid-column:1/-1}.inquiry-actions{display:flex;gap:10px;flex-wrap:wrap}.inquiry-actions button{background:#0b3149;color:white;border:1px solid #0b3149;border-radius:5px;padding:10px 15px;min-height:44px;font:inherit;font-size:13px;font-weight:650;cursor:pointer}.inquiry-actions button:first-child{background:#f26422;border-color:#f26422;color:#000}.inquiry-actions button:disabled{opacity:.5;cursor:default}.inquiry-panel :focus-visible{outline:3px solid #0b3149;outline-offset:3px}.inquiry-panel [hidden]{display:none!important}.inquiry-panel #inquiry-status{margin:12px 0;font-size:13px}.inquiry-panel #inquiry-output{margin-top:7px}@media(max-width:480px){.inquiry-grid{grid-template-columns:1fr}.inquiry-wide{grid-column:auto}.inquiry-actions button{width:100%}}
+</style>
+<script>
+ const get=(id:string)=>document.getElementById(id) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null;
+ const val=(id:string)=>get('inquiry-'+id)?.value.trim()||'';
+ const output=document.getElementById('inquiry-output') as HTMLTextAreaElement|null;
+ const copy=document.getElementById('inquiry-copy') as HTMLButtonElement|null;
+ const download=document.getElementById('inquiry-download') as HTMLButtonElement|null;
+ const status=document.getElementById('inquiry-status');
+ const say=(text:string)=>{if(status)status.textContent=text;};
+ document.getElementById('inquiry-create')?.addEventListener('click',()=>{
+  for(const key of ['grape','volume']){const el=get('inquiry-'+key);if(el&&!el.reportValidity())return;}
+  if(!output)return;
+  const title=val('kind')==='angebot'?'Weinpartie anbieten':'Weinbedarf melden';
+  output.value=[title,'','Rebsorte / Weintyp: '+val('grape'),'Jahrgang: '+(val('year')||'offen'),'Menge (l): '+val('volume'),'Herkunft: '+(val('origin')||'offen'),'Verfügbarkeit / Lieferfenster: '+(val('time')||'offen'),'Qualität / Anforderungen: '+(val('notes')||'offen')].join('\n');
+  output.hidden=false;document.getElementById('inquiry-output-label')?.removeAttribute('hidden');if(copy)copy.disabled=false;if(download)download.disabled=false;say('Entwurf erstellt. Es wurde nichts versendet.');output.focus();
+ });
+ copy?.addEventListener('click',async()=>{if(!output)return;try{await navigator.clipboard.writeText(output.value);say('Entwurf kopiert.');}catch{output.focus();output.select();say('Bitte den markierten Text manuell kopieren.');}});
+ download?.addEventListener('click',()=>{if(!output)return;const url=URL.createObjectURL(new Blob([output.value],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='weinvermittlungsanfrage.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);say('Textdatei zum Speichern bereitgestellt.');});
+</script>
