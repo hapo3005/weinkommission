@@ -6,7 +6,7 @@ const years=Array.from({length:27},(_,i)=>new Date().getFullYear()-i);
 <div class="grower-offer" data-grower-offer data-base={base}>
  <div class="go-account"><div><span class="wp-overline">DEMO-BETRIEB / STAMMDATEN</span><strong data-go-business>Testbetrieb wird geladen …</strong><p>Die Betriebsdaten werden aus dem vorhandenen Demo-Profil übernommen. Keine echte Anmeldung.</p></div><a href={base+'winzer/registrieren/'}>Anderen Zugang wählen →</a></div>
  <form id="go-form" novalidate>
- <div class="go-form-top"><div><span class="wp-overline" data-go-step-label>Schritt 1 von 2</span><h3 data-go-heading>Was möchten Sie anbieten?</h3></div><button class="go-text-button" type="button" data-go-example>Beispiel ausfüllen</button></div>
+ <div class="go-form-top"><div><span class="wp-overline" data-go-step-label>GRUNDANGABEN</span><h3 data-go-heading>Ihre Weinpartie</h3></div><button class="go-text-button" type="button" data-go-example>Beispiel ausfüllen</button></div>
  <div data-go-step="1">
  <p class="go-help">* Pflichtangaben · nur fiktive Daten eingeben.</p>
  <div class="go-grid">
@@ -17,15 +17,16 @@ const years=Array.from({length:27},(_,i)=>new Date().getFullYear()-i);
  <label>Herkunft *<select name="origin" required><option value="">Bitte auswählen</option>{['Mosel','Saar','Ruwer','Obermosel','Moseltor','Bernkastel','Burg Cochem','Andere Herkunft'].map(g=><option>{g}</option>)}</select></label>
  <label>Verfügbare Menge *<input name="quantity" type="number" min="0.01" max="1000000000" step="any" placeholder="25000" required/></label>
  <label>Einheit<select name="unit"><option value="l">Liter (l)</option><option value="hl">Hektoliter (hl)</option></select></label>
+ </div><div class="go-actions g-submit-row"><button class="re-button re-button-primary" type="submit">Partie in der Demo melden →</button><button class="go-secondary" type="button" data-go-next>Weitere Angaben ergänzen (optional)</button></div></div>
+ <div data-go-step="2" hidden>
+ <p class="go-help">Alle Angaben hier sind optional. Unbekannte Werte einfach frei lassen.</p>
+ <div class="go-grid">
  <label>Qualitätsstufe<select name="quality"><option value="">Noch offen</option>{['Deutscher Wein','Landwein','Qualitätswein','Prädikatswein','Andere / offen'].map(q=><option>{q}</option>)}</select></label>
  <label>Geschmack<select name="taste"><option value="">Noch offen</option>{['Trocken','Halbtrocken','Lieblich','Süß','Nicht festgelegt'].map(q=><option>{q}</option>)}</select></label>
  <label>Verfügbarkeit<select name="availability"><option>Sofort</option><option>Ab Datum</option><option>Nach Absprache</option></select></label>
  <label data-go-date hidden>Verfügbar ab *<input name="availableDate" type="date" disabled/></label>
  <label>Teilmengen möglich?<select name="partial"><option value="open">Noch offen</option><option value="yes">Ja</option><option value="no">Nein</option></select></label>
- </div><button class="re-button re-button-primary" type="button" data-go-next>Weiter zu optionalen Angaben →</button></div>
- <div data-go-step="2" hidden>
- <p class="go-help">Alle Angaben auf dieser Seite sind optional. Unbekannte Werte einfach frei lassen.</p>
- <div class="go-grid">
+
  <label>Preisvorstellung (€/l)<input name="price" type="number" min="0" max="100000" step="0.0001" placeholder="0,80"/></label>
  <label>Alkohol (% vol.)<input name="alcohol" type="number" min="0" max="100" step="0.1"/></label>
  <label>Restzucker (g/l)<input name="sugar" type="number" min="0" max="1000" step="0.1"/></label>
@@ -40,7 +41,7 @@ const years=Array.from({length:27},(_,i)=>new Date().getFullYear()-i);
  </div><p class="go-error" data-go-error role="alert"></p>
  </form>
  <div data-go-success hidden class="go-success"><p class="wp-overline">LOKAL GESPEICHERT / DEMO</p><h3 data-go-success-title>Partie gemeldet.</h3><p data-go-success-copy></p><div class="go-actions"><a class="re-button re-button-primary" data-go-portal href={base+'winzer/'}>Im Winzerportal ansehen →</a><button type="button" class="go-secondary" data-go-new>Weitere Partie melden</button></div></div>
- <div class="go-saved"><div><h3>Meine selbst gemeldeten Testpartien</h3><p>Im selben Browser verfügbar, auch nach einem Neuladen. Bestehende Modellpartien finden Sie im Winzerportal.</p></div><div data-go-lots></div><p data-go-status role="status"></p></div>
+ <details class="go-saved"><summary>Meine gemeldeten Testpartien anzeigen</summary><p class="go-help">Hier können Sie eigene Meldungen bearbeiten oder zurückziehen. Gespeichert nur in diesem Browser.</p><div data-go-lots></div><p data-go-status role="status"></p></details>
  <noscript>Für die Demo-Partiemeldung wird JavaScript benötigt.</noscript>
 </div>
 <script>
@@ -65,7 +66,7 @@ document.querySelectorAll<HTMLElement>('[data-grower-offer]').forEach(root=>{
  let editing:string|null=null;
  let previousFile='';
  const say=(m:string)=>{error.textContent=m;};
- const show=(n:number)=>{root.querySelectorAll<HTMLElement>('[data-go-step]').forEach(p=>p.hidden=p.dataset.goStep!==String(n));root.querySelector('[data-go-step-label]')!.textContent='Schritt '+n+' von 2';root.querySelector('[data-go-heading]')!.textContent=n===1?'Was möchten Sie anbieten?':'Qualität und weitere Details';say('');};
+ const show=(n:number)=>{root.querySelectorAll<HTMLElement>('[data-go-step]').forEach(p=>p.hidden=p.dataset.goStep!==String(n));root.querySelector('[data-go-step-label]')!.textContent=n===1?'GRUNDANGABEN':'OPTIONALE DETAILS';root.querySelector('[data-go-heading]')!.textContent=n===1?'Ihre Weinpartie':'Qualität und weitere Details';say('');};
  const sync=()=>{const other=text('grape')==='other',date=text('availability')==='Ab Datum';root.querySelector<HTMLElement>('[data-go-other]')!.hidden=!other;(input('other') as HTMLInputElement).disabled=!other;(input('other') as HTMLInputElement).required=other;root.querySelector<HTMLElement>('[data-go-date]')!.hidden=!date;(input('availableDate') as HTMLInputElement).disabled=!date;(input('availableDate') as HTMLInputElement).required=date;};
  const validStep=(n:number)=>{const step=root.querySelector<HTMLElement>('[data-go-step="'+n+'"]')!;for(const f of step.querySelectorAll<HTMLInputElement|HTMLSelectElement|HTMLTextAreaElement>('input,select,textarea')){if(!f.disabled&&!f.checkValidity()){f.reportValidity();return false;}}if(n===1){try{quantityInLiters(Number(text('quantity')),text('unit'));const g=text('grape')==='other'?text('other'):text('grape');if(!validGrape(g))throw Error('Bitte eine gültige Rebsorte ohne Sonderzeichen eingeben.');}catch(e){say(e instanceof Error?e.message:'Bitte die Menge prüfen.');return false;}}return true;};
  const reset=()=>{editing=null;previousFile='';form.reset();form.hidden=false;success.hidden=true;sync();show(1);};
@@ -81,7 +82,8 @@ document.querySelectorAll<HTMLElement>('[data-grower-offer]').forEach(root=>{
  root.querySelector('[data-go-back]')?.addEventListener('click',()=>show(1));
  root.querySelector('[data-go-new]')?.addEventListener('click',reset);
  root.querySelector('[data-go-example]')?.addEventListener('click',()=>{input('grape').value='Riesling';input('vintage').value='2025';input('productType').value='wine';input('origin').value='Mosel';input('quantity').value='25000';input('unit').value='l';input('quality').value='Qualitätswein';input('taste').value='Trocken';input('availability').value='Sofort';input('partial').value='yes';input('price').value='0.8';input('alcohol').value='11.5';input('sugar').value='6';input('acid').value='7';input('sample').value='yes';sync();say('');});
- form.addEventListener('submit',e=>{e.preventDefault();if(!validStep(1)){show(1);validStep(1);return;}if(!validStep(2))return;
+ form.addEventListener('submit',e=>{e.preventDefault();const basicOpen=!root.querySelector<HTMLElement>('[data-go-step="1"]')!.hidden;if(!basicOpen)root.querySelector<HTMLElement>('[data-go-step="1"]')!.hidden=false;const basicValid=validStep(1);if(!basicOpen)root.querySelector<HTMLElement>('[data-go-step="1"]')!.hidden=true;if(!basicValid){show(1);validStep(1);return;}const optionalOpen=!root.querySelector<HTMLElement>('[data-go-step="2"]')!.hidden;
+ if(!optionalOpen)root.querySelector<HTMLElement>('[data-go-step="2"]')!.hidden=false;const optionalValid=validStep(2);if(!optionalOpen)root.querySelector<HTMLElement>('[data-go-step="2"]')!.hidden=true;if(!optionalValid){show(2);validStep(2);return;}
  try{const volume=quantityInLiters(Number(text('quantity')),text('unit'));const file=(input('analysisFile') as HTMLInputElement).files?.[0];if(file&&file.size>10*1024*1024)throw Error('Bitte eine Beispieldatei bis 10 MB auswählen.');
  const detailNames=['quality','taste','availability','availableDate','partial','price','alcohol','sugar','acid','sample','notes'];
  const details=Object.fromEntries(detailNames.map(k=>[k,text(k)]));
@@ -91,6 +93,7 @@ document.querySelectorAll<HTMLElement>('[data-grower-offer]').forEach(root=>{
  addCustomLot(lot);form.hidden=true;success.hidden=false;root.querySelector('[data-go-success-title]')!.textContent=editing?'Partie aktualisiert.':'Partie gemeldet.';root.querySelector('[data-go-success-copy]')!.textContent=lot.grape+' '+lot.vintage+' · '+volume.toLocaleString('de-DE')+' l · '+id+'. Im lokalen Demo-Portal gespeichert; nichts wurde versendet.';editing=null;render();success.scrollIntoView({block:'nearest'});
  }catch(e){say(e instanceof Error?e.message:'Lokales Speichern nicht möglich.');}
  });
+ const requestedGrape=new URLSearchParams(location.search).get('grape');const g=input('grape') as HTMLSelectElement;if(requestedGrape&&Array.from(g.options).some(o=>o.value===requestedGrape&&o.value!=='other'))g.value=requestedGrape;
  sync();show(1);render();
 });
 </script>

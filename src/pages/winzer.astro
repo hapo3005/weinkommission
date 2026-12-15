@@ -116,7 +116,7 @@ const base = import.meta.env.BASE_URL;
           <div><p class="portal2-eyebrow">Meine Partien</p><h2>Aktuell bei der Kommission hinterlegt.</h2></div>
           <div class="lot-section-actions">
             <small>Eine Partie beschreibt einen konkreten Wein. Ihr Betriebsprofil bleibt davon getrennt.</small>
-            <a class="portal2-secondary" data-detailed-offer href={`${base}erzeuger/#partie`}>Partie ausführlich melden +</a><button type="button" class="portal2-secondary" data-open-lot>Schnellmeldung</button>
+            <a class="portal2-secondary" data-detailed-offer href={`${base}erzeuger/partie/`}>Partie ausführlich melden +</a><button type="button" class="portal2-secondary" data-open-lot>Schnellmeldung</button>
           </div>
         </div>
         <div class="portal2-lots" data-portal-lots></div>
@@ -238,7 +238,7 @@ const base = import.meta.env.BASE_URL;
     setText('[data-portal-business]', grower.growerName);
     setText('[data-portal-place]', grower.place);
     setText('[data-portal-id]', grower.growerId);
-    const detailed=document.querySelector('[data-detailed-offer]');if(detailed)detailed.href=import.meta.env.BASE_URL+'erzeuger/?grower='+encodeURIComponent(grower.growerId)+'#partie';
+    const detailed=document.querySelector('[data-detailed-offer]');if(detailed)detailed.href=import.meta.env.BASE_URL+'erzeuger/partie/?grower='+encodeURIComponent(grower.growerId);
     document.querySelectorAll('[data-profile-route]').forEach(link => {
       link.href = import.meta.env.BASE_URL + 'winzer/profil/?grower=' + encodeURIComponent(grower.growerId);
     });

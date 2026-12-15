@@ -53,3 +53,6 @@ Reference principles, not copied layouts or a claimed measured competitor rankin
 
 ## Erzeugerservice – 15.12.2026
 Aufgabenorientierter Einstieg, vorhandene Registrierung und Winzerportal verlinkt; detaillierte 2-Schritt-Partiemeldung mit gemeinsamem Demo-LocalStorage, lokale Bearbeitung/Rückzug, Beispielnachfrage, Erlösrechner, Downloads, 13 FAQs, simulierter Rückruf. Analysedatei: nur lokaler Dateiname, kein echter Upload. Die simulierte Verarbeitung enthält keine echte Übermittlung, Zahlungsabwicklung, Authentifizierung oder Vertragswirkung.
+
+## Task-first Erzeuger UX
+Öffentliche Landingpage: drei klar getrennte Aufgaben. Eigene Partiemeldungsseite mit fünf fachlichen Grundangaben, direktem Speichern und freiwilliger Detailansicht; vorhandene Demo-Speicherlogik bleibt bestehen. Nachfrage, Rechner, Unterlagen, FAQ und Rückruf auf separater Serviceseite. Portal-Link führt direkt zur Partiemeldung unter Erhalt des Betriebsbezugs. Keine echte Anmeldung oder Übermittlung. Bild nur bei vorhandenem lokalem Asset; Browserabnahme offen.
