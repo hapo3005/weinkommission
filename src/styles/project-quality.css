@@ -1,0 +1,25 @@
+
+:root{--quality-ink:#0B3149;--quality-slate:#8A97A1;--quality-accent:#F26422;--quality-mist:#DDE4E8;--quality-ease:cubic-bezier(.23,1,.32,1)}
+body{font-family:"Inter Variable",Inter,system-ui,sans-serif}
+body[data-wp-surface="public"] .re-public-intro:not(.is-grower-task) h1,body[data-wp-surface="public"] .re-section-head h2,body[data-wp-surface="public"] .re-info h2,body[data-wp-surface="public"] .re-public-section h2{font-family:"Source Serif 4 Variable",Georgia,serif;font-weight:500;letter-spacing:-.035em;text-wrap:balance}
+body[data-wp-surface="public"] .re-public-section h2{line-height:1.18}
+body[data-wp-surface="public"] .re-public-intro .re-eyebrow:empty{display:none}
+body[data-wp-surface="public"] .re-public-intro:not(.is-grower-task){padding-top:clamp(32px,5vw,70px);padding-bottom:clamp(30px,4vw,60px)}
+body[data-wp-surface="public"] .re-public-intro .re-public-lead{max-width:58ch;line-height:1.65}
+body[data-wp-surface="public"] .re-public-section p{font-size:16px;line-height:1.7}
+body[data-wp-surface="public"] :is(.re-button,.wp-action,.go-secondary,.go-text-button){transition:background-color 160ms ease,transform 150ms var(--quality-ease)}
+body[data-wp-surface="public"] :is(.re-button,.wp-action,.go-secondary,.go-text-button):active:not(:disabled){transform:scale(.97)}
+body[data-wp-surface="public"] .re-card:hover{transform:none}
+body[data-wp-surface="public"] .re-card img{transition:transform 300ms var(--quality-ease)}
+body[data-wp-surface="public"] .re-card:hover img{transform:scale(1.025)}
+body[data-wp-surface="public"] .re-hero h1{font-family:"Source Serif 4 Variable",Georgia,serif;font-weight:500;letter-spacing:-.04em}
+body[data-wp-surface="public"] .re-entry .re-card h2{font-size:clamp(24px,2.4vw,35px);line-height:1.12}
+body[data-wp-surface="public"] .re-public-nav a:focus-visible,body[data-wp-surface="public"] .pitch-table-wrap:focus-visible{outline:2px solid var(--quality-ink);outline-offset:3px}
+body[data-wp-surface="public"] .buyer-actions{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:24px}
+body[data-wp-surface="public"] .buyer-actions .buyer-portal{font-weight:600;text-decoration:underline;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+body[data-wp-surface="public"] .buyer-primary{scroll-margin-top:100px}
+body[data-wp-surface="public"] .buyer-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
+body[data-wp-surface="public"] .buyer-quick a{display:block;border-top:1px solid var(--quality-slate);padding:16px 0;font-weight:600;text-decoration:none}
+body[data-wp-surface="public"] .buyer-quick span{display:block;font-weight:400;font-size:14px;margin-top:5px}
+@media(max-width:760px){body[data-wp-surface="public"] .buyer-quick{grid-template-columns:1fr}body[data-wp-surface="public"] .re-public-intro:not(.is-grower-task) h1{font-size:clamp(38px,9vw,62px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}body[data-wp-surface="public"] :is(.re-button,.wp-action,.go-secondary,.go-text-button,.re-card img){transition:none!important}body[data-wp-surface="public"] :is(.re-button,.wp-action,.go-secondary,.go-text-button):active{transform:none}}

@@ -8,19 +8,19 @@ const base = import.meta.env.BASE_URL;
 const config = {
   internal: {
     label: 'INTERNE VERWALTUNG',
-    detail: 'Nadine / Roland · nicht öffentlich'
+    detail: 'Interne Rolle · öffentlich erreichbare Testansicht'
   },
   grower: {
     label: 'WINZERPORTAL',
-    detail: 'Externe Ansicht · nur eigene Betriebsdaten'
+    detail: 'Simulierte Ansicht · eigene Betriebsdaten'
   },
   buyer: {
     label: 'ABNEHMER / KELLEREI',
-    detail: 'Externe Ansicht · eigene Bedarfe und Lieferstände'
+    detail: 'Simulierte Ansicht · eigene Bedarfe und Lieferstände'
   },
   driver: {
     label: 'SPEDITION / FAHRER',
-    detail: 'Externe Ansicht · nur zugewiesene Transporte'
+    detail: 'Simulierte Ansicht · zugewiesene Transporte'
   }
 }[role];
 ---

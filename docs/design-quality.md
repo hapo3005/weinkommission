@@ -34,3 +34,6 @@ npm run qa:browser
 Browser-Gate startet einen lokalen HTTP-Server für dist und beendet ihn anschließend. Keine echten Geschäftsdaten oder externe Nachrichten. Ergebnisse unter qa-results/. Bei einem Fehler in GitHub Actions bleibt die letzte erfolgreich veröffentlichte Version bestehen. 
 
 CI-Hinweis: Playwright 1.56.1 benötigt einen unterstützten Runner. GitHub Actions verwendet explizit ubuntu-24.04, nicht ubuntu-latest (26.04 war inkompatibel).
+
+## Projektweite Anwendung (15.12.2026)
+Vorheriger Browserlauf: 80 Prüfungen, 9 Befunde: Kontraste im Winzerportal und Registrierung (4 Viewports), Tastaturzugang zur Partner-Tabelle (390px). Quellcode-Korrekturen: CI-Markenfarben im gemeinsamen operativen Brand-Layer, lesbarere Typografie, einheitliche Schriften, Portalzugang Abnehmer, Fokus und Press-Feedback, semantisch beschriftete scrollbare Tabellen, korrigierte Demo-Rollenbeschreibung. Browser-Gate um neun weitere repräsentative operative Routen erweitert; nicht alle 230 dynamisch erzeugten Winzerprofile einzeln visuell geprüft. Keine Freigabe ohne Ergebnis. Die Original-CLI der drei externen Skills ist nicht ausgeführt; die eigenen Browserprüfungen sind aktiv. Manuelle Screenshot-Abnahme separat erforderlich.

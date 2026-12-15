@@ -1,31 +1,31 @@
 /*
   WEINKOMMISSION PORN · FINAL BRAND LAYER
   Wine Trade Modernism × Mosel Geography
-  Source of truth: docs/design-brief.md
+  Source of truth: docs/brand-colors.md
 */
 :root{
-  --wp-ink:#12191D;
-  --wp-slate:#35545E;
-  --wp-river:#718B91;
-  --wp-chalk:#F3F0E9;
-  --wp-paper:#FAF9F5;
-  --wp-mist:#D9DEDB;
-  --wp-verjus:#BCD63F;
-  --wp-copy:#4D5751;
-  --wp-line:rgba(53,84,94,.18);
-  --wp-line-strong:rgba(53,84,94,.30);
-  --wp-serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Baskerville,Georgia,serif;
-  --wp-sans:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --wp-ink:#0B3149;
+  --wp-slate:#0B3149;
+  --wp-river:#8A97A1;
+  --wp-chalk:#DDE4E8;
+  --wp-paper:#FFFFFF;
+  --wp-mist:#DDE4E8;
+  --wp-verjus:#F26422;
+  --wp-copy:#355064;
+  --wp-line:rgba(11,49,73,.18);
+  --wp-line-strong:rgba(11,49,73,.45);
+  --wp-serif:"Source Serif 4 Variable",Georgia,serif;
+  --wp-sans:"Inter Variable",Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
 
   --cream:var(--wp-chalk);
   --paper:var(--wp-paper);
   --paper-2:var(--wp-paper);
   --ink:var(--wp-ink);
-  --muted:#65767B;
+  --muted:#355064;
   --green:var(--wp-slate);
-  --green-2:#496A73;
-  --green2:#496A73;
-  --gold:var(--wp-river);
+  --green-2:#16445E;
+  --green2:#16445E;
+  --gold:var(--wp-slate);
   --accent:var(--wp-verjus);
   --sand:var(--wp-mist);
   --line:var(--wp-line);
@@ -68,8 +68,8 @@ dialog{border-radius:0!important}
 .primary-action:hover,.primary-action:focus-visible,
 .btn.primary:hover,.btn.primary:focus-visible,
 .header-cta:hover,.header-cta:focus-visible{
-  background:#496A73!important;
-  border-color:#496A73!important;
+  background:#16445E!important;
+  border-color:#16445E!important;
 }
 .secondary-button,.portal2-secondary,.ext-secondary,.secondary-action,.btn.secondary,.quiet-button{
   background:transparent!important;
@@ -108,7 +108,7 @@ dialog{border-radius:0!important}
   backdrop-filter:blur(12px);
 }
 .brand strong{color:var(--wp-ink)!important;letter-spacing:.035em!important}
-.brand span{color:#65767B!important}
+.brand span{color:#355064!important}
 .nav a{color:var(--wp-copy)!important}
 .nav a::after{height:2px!important;background:var(--wp-verjus)!important}
 .header-cta{padding:12px 16px!important}
@@ -143,7 +143,7 @@ dialog{border-radius:0!important}
 .hero-copy .lead,.hero .lead{color:var(--wp-copy)!important}
 .hero .btn.primary{background:var(--wp-slate)!important;color:#fff!important}
 .hero .btn.secondary{color:var(--wp-slate)!important;border-color:var(--wp-slate)!important}
-.trustline{color:#65767B!important}
+.trustline{color:#355064!important}
 .hero-visual{
   background:rgba(250,249,245,.62);
   border-left:1px solid var(--wp-line)!important;
@@ -154,7 +154,7 @@ dialog{border-radius:0!important}
 .hero-map .river,.map-panel .river{stroke:var(--wp-slate)!important}
 .hero-map .dot,.map-panel .dot{fill:var(--wp-verjus)!important}
 .hero-map text,.map-panel text{fill:var(--wp-copy)!important}
-.hero-caption{color:#65767B!important;border-top-color:var(--wp-line)!important}
+.hero-caption{color:#355064!important;border-top-color:var(--wp-line)!important}
 
 .profile,.region,.roland,.process{background:var(--wp-chalk)!important}
 .region,.process{background:var(--wp-paper)!important}
@@ -320,7 +320,7 @@ dialog{border-radius:0!important}
   box-shadow:none!important;
   border-radius:0!important;
 }
-.attention-card:hover,.partner-row:hover,.allocation-data-row:hover{background:#F6F5F0!important;transform:none!important}
+.attention-card:hover,.partner-row:hover,.allocation-data-row:hover{background:#F5F7F8!important;transform:none!important}
 .attention-card.urgent,.flow-node.active{border-top:2px solid var(--wp-river)!important}
 .order-code{background:var(--wp-slate)!important;color:#fff!important}
 .flow-arrow,.engine-steps article>span{color:var(--wp-river)!important}
@@ -340,7 +340,7 @@ dialog{border-radius:0!important}
   border-bottom:1px solid var(--wp-line)!important;
 }
 .portal2-brand,.onboarding-brand,.ext-brand,.profile-edit-brand{color:var(--wp-ink)!important}
-.portal2-brand small,.onboarding-brand small,.ext-brand small,.profile-edit-brand small{color:#65767B!important}
+.portal2-brand small,.onboarding-brand small,.ext-brand small,.profile-edit-brand small{color:#355064!important}
 .portal2-mark,.brand-mark,.ext-mark,.profile-edit-mark{
   background:transparent!important;
 }
@@ -350,7 +350,7 @@ dialog{border-radius:0!important}
 }
 .portal2-header-status,.demo-label,.ext-header>span{
   background:transparent!important;
-  color:#65767B!important;
+  color:#355064!important;
   border:1px solid var(--wp-line)!important;
 }
 .dashboard-identity,.onboarding-intro,.ext-hero,.profile-edit-intro{
@@ -448,7 +448,7 @@ dialog{border-radius:0!important}
 }
 .demo-hub-head h1{color:var(--wp-ink)!important}
 .demo-hub-head>p{color:var(--wp-slate)!important}
-.demo-hub-head>span{color:#65767B!important}
+.demo-hub-head>span{color:#355064!important}
 .demo-presenter{background:var(--wp-paper)!important;border:1px solid var(--wp-line)!important;border-top:2px solid var(--wp-river)!important}
 .demo-grower-picker button{background:var(--wp-slate)!important;color:#fff!important}
 .demo-audit.ok{background:#EDF0EB!important;border-left:2px solid var(--wp-river)!important}
@@ -529,3 +529,39 @@ dialog{border-radius:0!important}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
+
+/* Project-wide operational quality layer, scoped to working surfaces. */
+body[data-wp-surface="operate"]{font-family:var(--wp-sans);font-size:15px;line-height:1.55}
+body[data-wp-surface="operate"] :is(button,input,select,textarea){font-family:var(--wp-sans)}
+body[data-wp-surface="operate"] :is(.portal2-main,.onboarding-main,.ext-main,.profile-edit-main,.cockpit-main,.document-main,.profile-main,.demo-hub) :is(h1,h2,h3){font-family:var(--wp-sans);font-weight:600;letter-spacing:-.03em;line-height:1.14;overflow-wrap:anywhere}
+body[data-wp-surface="operate"] :is(.portal2-main,.onboarding-main,.ext-main,.profile-edit-main) h1{font-size:clamp(30px,4.2vw,52px)!important}
+body[data-wp-surface="operate"] :is(.portal2-main,.onboarding-main,.ext-main,.profile-edit-main) h2{font-size:clamp(22px,3vw,34px)!important}
+body[data-wp-surface="operate"] :is(.portal2-brand small,.onboarding-brand small,.ext-brand small,.profile-edit-brand small,.portal2-header-status,.demo-label){color:var(--wp-ink)!important;font-size:13px!important;opacity:1}
+body[data-wp-surface="operate"] :is(.portal2-eyebrow,.eyebrow,.ext-eyebrow,.overline){letter-spacing:.025em!important}
+body[data-wp-surface="operate"] :is(.portal2-eyebrow,.onboarding-intro .eyebrow,.ext-hero .ext-eyebrow,.profile-edit-intro .eyebrow,.home-header .overline,.portal2-section-head small,.lot-section-actions small,.portal2-lots small,.portal2-lots span,.dashboard-stats span,.dashboard-stats small,.portal2-task-grid span,[data-task-summary],[data-profile-copy]){color:var(--wp-ink)!important}
+body[data-wp-surface="operate"] :is(.portal2-header,.onboarding-header,.ext-header,.profile-edit-header){background:var(--wp-paper)!important;color:var(--wp-ink)!important;border-bottom:1px solid var(--wp-line-strong)!important}
+body[data-wp-surface="operate"] :is(.portal2-brand,.onboarding-brand,.ext-brand,.profile-edit-brand){color:var(--wp-ink)!important}
+body[data-wp-surface="operate"] :is(.portal2-mark,.onboarding-header .brand-mark,.ext-mark,.profile-edit-header .brand-mark){color:var(--wp-ink)!important;border:1px solid var(--wp-line-strong)!important;background:var(--wp-paper)!important}
+body[data-wp-surface="operate"] :is(.portal2-main,.onboarding-main,.ext-main,.profile-edit-main){width:min(calc(100% - 40px),1120px)}
+body[data-wp-surface="operate"] :is(.portal2-primary,.ext-primary,.primary-action,.primary-button,.portal2-secondary,.ext-secondary,.secondary-action,.quiet-button){min-height:44px;font-size:14px!important;font-weight:600;line-height:1.35;white-space:normal}
+body[data-wp-surface="operate"] :is(.portal2-form-grid,.lot-form-grid,.profile-grid,.ext-grid,.request-form,.field-grid) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){font-size:16px!important;min-height:44px;max-width:100%;min-width:0}
+body[data-wp-surface="operate"] :is(.portal2-form-grid,.lot-form-grid,.profile-grid,.ext-grid,.request-form,.field-grid) :is(label,legend){font-size:14px;line-height:1.5}
+body[data-wp-surface="operate"] :is(.portal2-task-grid,.portal2-lots,.portal2-overview,.entry-card,.ext-section,.profile-edit-section,.home-section) p{font-size:15px;line-height:1.6}
+body[data-wp-surface="operate"] :is(.home-header,.dashboard-identity,.onboarding-intro,.ext-hero,.profile-edit-intro)::after{display:none!important}
+body[data-wp-surface="operate"] :is(.portal2-eyebrow,.eyebrow,.ext-eyebrow,.overline)::before{display:none}
+body[data-wp-surface="operate"] :is(.role-context,.sidebar,.grower-bottom-nav){background:var(--wp-ink)!important;color:#fff!important}
+body[data-wp-surface="operate"] :is(.role-context span,.role-context a,.role-context strong,.cockpit-brand small,.sidebar-foot small,.side-nav a,.grower-bottom-nav a){font-size:13px!important;color:#fff!important;opacity:1!important}
+body[data-wp-surface="operate"] .role-context a{text-decoration:underline;text-underline-offset:3px}
+body[data-wp-surface="operate"] .sidebar :focus-visible,body[data-wp-surface="operate"] .grower-bottom-nav :focus-visible{outline:2px solid #fff!important}
+body[data-wp-surface="operate"] .nav-icon{color:#fff!important}
+body[data-wp-surface="operate"] :is(.scenario-badge,.demo-state,.version-badge){color:var(--wp-ink)!important;background:var(--wp-mist)!important}
+body[data-wp-surface="operate"] :is(.dashboard-stats,.portal2-task-grid,.portal2-lots,.ext-kpis,.partner-stats,.home-kpis) strong{font-variant-numeric:tabular-nums}
+body[data-wp-surface="operate"] :is(.ext-header>span,.entry-kicker,.portal2-section-head small,.lot-section-actions small,.grower-today-copy p){font-size:13px!important}
+body[data-wp-surface="operate"] .entry-card{min-height:0!important;padding:24px!important}
+body[data-wp-surface="operate"] .entry-card strong{font-family:var(--wp-sans);font-size:23px;font-weight:600}
+body[data-wp-surface="operate"] .entry-card p{font-size:16px!important}
+body[data-wp-surface="operate"] .entry-card::before{display:none!important}
+body[data-wp-surface="operate"] :is(.portal2-primary,.ext-primary,.primary-action,.primary-button,.portal2-secondary,.ext-secondary,.secondary-action,.quiet-button){transition:background-color 160ms ease,transform 150ms cubic-bezier(.23,1,.32,1)}
+body[data-wp-surface="operate"] :is(.portal2-primary,.ext-primary,.primary-action,.primary-button,.portal2-secondary,.ext-secondary,.secondary-action,.quiet-button):active:not(:disabled){transform:scale(.97)}
+@media(max-width:700px){body[data-wp-surface="operate"] :is(.portal2-main,.onboarding-main,.ext-main,.profile-edit-main){width:calc(100% - 32px)}body[data-wp-surface="operate"] :is(.portal2-header,.onboarding-header,.ext-header,.profile-edit-header){flex-wrap:wrap;gap:8px;padding-block:12px}body[data-wp-surface="operate"] .role-context{gap:8px;align-items:center}body[data-wp-surface="operate"] .role-context span{font-size:12px!important}body[data-wp-surface="operate"] .role-context a{font-size:12px!important}}
+@media(prefers-reduced-motion:reduce){body[data-wp-surface="operate"] :is(.portal2-primary,.ext-primary,.primary-action,.primary-button,.portal2-secondary,.ext-secondary,.secondary-action,.quiet-button):active{transform:none}}

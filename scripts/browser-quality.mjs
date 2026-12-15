@@ -20,11 +20,11 @@ const server=createServer(async(req,res)=>{
 });
 await new Promise((ok,fail)=>{server.once('error',fail);server.listen(0,'127.0.0.1',ok);});
 const origin='http://127.0.0.1:'+server.address().port, url=route=>origin+base+route;
-const routes=['','erzeuger/','erzeuger/partie/','erzeuger/service/','weinbeschaffung/','markt/','unternehmen/','herkunft/','handel/','service/','marktarchiv/','praxis/','partner-demo/','en/','impressum/','datenschutz/','winzer/','winzer/registrieren/'];
+const routes=['','erzeuger/','erzeuger/partie/','erzeuger/service/','weinbeschaffung/','markt/','unternehmen/','herkunft/','handel/','service/','marktarchiv/','praxis/','partner-demo/','en/','impressum/','datenschutz/','winzer/','winzer/registrieren/','winzer/profil/','abnehmer/','fahrer/','demo/','cockpit/','cockpit/grossbedarf/','cockpit/winzer/','cockpit/winzer/TEST-001/','cockpit/begleitdokument/'];
 const widths=[1440,1024,768,390], report={checks:[],failures:[],notes:[]};
 let browser;
 function fail(scope,message){report.failures.push({scope,message:String(message)});console.error(scope+': '+message);}
-async function check(scope,fn){try{await fn();report.checks.push({scope,passed:true});}catch(e){fail(scope,e.message);report.checks.push({scope,passed:false});}}
+async function check(scope,fn){try{const before=report.failures.length;await fn();report.checks.push({scope,passed:report.failures.length===before});}catch(e){fail(scope,e.message);report.checks.push({scope,passed:false});}}
 try{
  browser=await chromium.launch({headless:true});
  for(const width of widths){
