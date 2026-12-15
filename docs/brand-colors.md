@@ -1,14 +1,12 @@
-# Farbstandard – Weinkommission Porn
+# Corporate Identity: Markenfarben
 
-Basis: vom Auftraggeber gewählter Startseitenentwurf, 15.12.2026. Annäherung an repräsentative Pixelwerte der komprimierten Bildreferenz; keine willkürliche neue Palette.
+Verbindliche Quelle: ursprüngliches ausgewähltes Corporate-Identity-Board. Die dort ausgeschriebenen HEX-Werte haben Vorrang vor den durch Bildkompression und Beleuchtung veränderten Pixelwerten sowie späteren Mockups.
 
 | Token | HEX | Funktion |
 |---|---|---|
-| Paper | #FAF8F4 | Header und Seitenhintergrund |
-| Surface | #F9F5F0 | Leistungsleiste und Kartenumgebung |
-| Petrol | #022326 | Hero, Footer, dunkle Flächen |
-| Partner | #012023 | Partnerzugang |
-| Orange | #F89412 | Primäre Aktion und Akzent |
-| Ink | #0A1C20 | Text und Wortmarke |
+| Moselblau | #0B3149 | Primäre Markenfarbe, Text, dunkle Flächen |
+| Schiefer | #8A97A1 | Sekundärfarbe, Trennlinien |
+| Akzent | #F26422 | Primäre Aktion, Akzente |
+| Nebel | #DDE4E8 | Helle Inhaltsflächen |
 
-Text auf Orange bleibt dunkel für bessere Lesbarkeit. Layout, Inhalte und Portalrouten bleiben unverändert. Visuelle Abnahme der ausgelieferten Webseite und finaler Bildabgleich sind noch offen.
+Weiß und Schwarz sind funktionale Neutralfarben, keine zusätzlichen Markenfarben. Schwarzer Text auf Akzentorange hat einen rechnerischen Kontrast von ca. 6,62:1; weißer Text auf Orange erreicht nur ca. 3,17:1. Visuelle Abnahme und vollständige Barrierefreiheitsprüfung stehen noch aus. Layout und Portalrouten bleiben unverändert.
