@@ -32,3 +32,5 @@ npm run build
 npm run qa:browser
 
 Browser-Gate startet einen lokalen HTTP-Server für dist und beendet ihn anschließend. Keine echten Geschäftsdaten oder externe Nachrichten. Ergebnisse unter qa-results/. Bei einem Fehler in GitHub Actions bleibt die letzte erfolgreich veröffentlichte Version bestehen. 
+
+CI-Hinweis: Playwright 1.56.1 benötigt einen unterstützten Runner. GitHub Actions verwendet explizit ubuntu-24.04, nicht ubuntu-latest (26.04 war inkompatibel).

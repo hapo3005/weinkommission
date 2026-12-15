@@ -10,3 +10,6 @@ Scope: öffentliche Erzeugerseite (Persuade / B2B service). Partiemeldung (Opera
 
 ## Grundlagen und Grenze
 Öffentliche Originalanleitungen von Leonxlnx/taste-skill (design-taste-frontend 2.5.1) und pbakaus/impeccable (4.13.16) sowie die Craft-Floor-, Layout- und Copy-Prinzipien wurden als Designregeln gelesen. Die zugehörigen lokalen CLI-Skripte, automatischen Skill-Gates und vollständige Browserprüfung konnten in dieser Umgebung nicht ausgeführt werden. Kein behaupteter bestandener Skill-Score oder Screenshot-Audit. Browserabnahme bei 1440, 1024, 768 und 390px, reale Medienverfügbarkeit und Bedienpfade bleiben zu kontrollieren.
+
+## Qualitätsrunde 15.12.2026
+Die erste CI-Ausführung (49544308216) baute 257 Seiten und lud beide benötigten Fotos erfolgreich. Playwright 1.56.1 konnte auf ubuntu-26.04 nicht installiert werden. Runner auf ubuntu-24.04 fixiert, Prüfungen unverändert obligatorisch. Erzeuger-Hero: direkter Portalweg, weniger dekorative Elemente, responsive Navigation, klare Kontakt-Aktion, präzisere Hover-/Presszustände und Fokus nach lokaler Speicherung. Zusätzliche Viewport-Screenshots und Portal-Integrationsprüfung. Noch keine vollständige Browserabnahme.

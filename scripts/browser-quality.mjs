@@ -42,12 +42,14 @@ try{
     assert.equal(r?.status(),200);
     await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode().catch(()=>{});}));});
     await page.screenshot({path:join(out,name+'.png'),fullPage:true,animations:'disabled',timeout:30000});
+    if(route==='erzeuger/')await page.screenshot({path:join(out,name+'-viewport.png'),animations:'disabled',timeout:30000});
     const layout=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,broken:[...document.images].filter(i=>i.getClientRects().length&&(!i.complete||!i.naturalWidth)).map(i=>i.currentSrc||i.src),h1:document.querySelectorAll('h1').length,links:[...document.querySelectorAll('a[href]')].map(a=>a.href)}));
     if(layout.scrollWidth>layout.viewport+2)fail(scope,'Horizontal overflow '+layout.scrollWidth+' > '+layout.viewport);
     if(layout.h1!==1)fail(scope,'Expected exactly one h1; got '+layout.h1);
     for(const image of layout.broken)fail(scope,'Broken image '+image);
     for(const e of errors)fail(scope,e);
     if(route==='erzeuger/'){
+     const cta=await page.getByRole('link',{name:'Wein anbieten',exact:true}).boundingBox();if(!cta||cta.y+cta.height>(width===390?844:900))fail(scope,'Primary action outside first viewport');
      for(const sel of ['.ge-hero-image img','.ge-story-image img']){
       if(await page.locator(sel).count()!==1)fail(scope,'Required editorial photo missing: '+sel);
      }
@@ -77,7 +79,7 @@ try{
    await page.locator('[data-go-success]').waitFor({state:'visible'});
    const id=await page.evaluate(()=>{const a=JSON.parse(localStorage.getItem('wp-demo-custom-lots')||'{}');return Object.values(a).flat().find(x=>x.source==='grower-service-demo')?.lotId;});
    assert.ok(id,'No saved demo lot');
-   await page.locator('[data-go-portal]').click();await page.waitForURL('**/winzer/**');
+   await page.locator('[data-go-portal]').click();await page.waitForURL(u=>u.pathname.endsWith('/winzer/'));assert.ok(await page.locator('#lots').innerText().then(s=>s.includes(id)),'New lot not visible in portal');
    await page.goto(url('erzeuger/partie/'),{waitUntil:'networkidle'});
    await page.locator('.go-saved summary').click();await page.getByRole('button',{name:'Bearbeiten',exact:true}).first().click();
    await page.locator('[name=quantity]').fill('27000');await page.locator('[data-go-step="1"] button[type=submit]').click();
