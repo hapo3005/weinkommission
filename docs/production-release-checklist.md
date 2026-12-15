@@ -1,0 +1,11 @@
+# Freigabecheckliste vor Produktivbetrieb
+Präsentationsdaten in src/data/presentation-demo.ts sind FIKTIV. Die Demo ist öffentlich über GitHub Pages erreichbar, obwohl Indexierung deaktiviert ist.
+- [ ] Unternehmenskennzahlen und Unternehmenschronik bestätigen oder entfernen.
+- [ ] Teamrollen, Namen, Portraits und Einwilligungen bestätigen.
+- [ ] Praxisbeispiele durch freigegebene echte Fälle ersetzen oder entfernen.
+- [ ] Synthetische Marktpreisreihe entfernen; reale Quellen und Methodik prüfen.
+- [ ] Partner-Demoseite und ältere Demo-Routen entfernen/abschotten; echte Authentifizierung, Rollenrechte, Serverprüfung und Datenhaltung implementieren.
+- [ ] Geschäftliche Kontaktinformationen und sichere Übermittlung verifizieren.
+- [ ] Impressum, Datenschutz, Bildlizenzen, Logo und Markenrichtlinien freigeben.
+- [ ] Browser-, Mobil-, Tastatur-, Barrierefreiheits-, Sicherheits- und Performanceprüfung.
+- [ ] Erst nach Freigabe Demo-Hinweise und Indexierungsschutz ändern.

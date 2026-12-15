@@ -1,0 +1,33 @@
+---
+import PublicLayout from '../layouts/PublicLayout.astro';
+import {presentationDemo as demo} from '../data/presentation-demo';
+const base=import.meta.env.BASE_URL.replace(/\/?$/,'/');
+---
+<PublicLayout slug="partner-demo" title="Partnerportal – Präsentationsdemo" description="Interaktiver Partner-Demobereich mit synthetischen Angeboten und Bedarfen." eyebrow="Digitaler Partnerbereich / Demo" heading="Ihr Markt. Ihre Vorgänge." lead="Erleben Sie beispielhaft, wie Angebote, Bedarfe, passende Weinpartien und Vorgänge digital zusammengeführt werden können. Ausschließlich fiktive Daten, keine Anmeldung und keine echten Transaktionen.">
+<section class="re-public-section wp-wide">
+<div class="pitch-dashboard" data-pitch-dashboard>
+ <div class="pitch-dash-head"><div><span class="wp-overline">PARTNERPORTAL / SIMULATION</span><h2>Handelsübersicht</h2></div><span class="pitch-tag">Demo-Modus</span></div>
+ <div class="pitch-dash-kpis"><div><small>Modellangebote</small><strong>{demo.offers.length}</strong></div><div><small>Gesamtvolumen der Angebote</small><strong>{demo.offers.reduce((s,o)=>s+o.liters,0).toLocaleString('de-DE')} l</strong></div><div><small>Modellbedarfe</small><strong>{demo.needs.length}</strong></div></div>
+ <div class="pitch-tabs" role="group" aria-label="Ansicht wählen"><button data-pitch-tab="offers" aria-pressed="true" type="button">Angebote</button><button data-pitch-tab="needs" aria-pressed="false" type="button">Bedarfe</button><button data-pitch-tab="matches" aria-pressed="false" type="button">Vermittlung</button></div>
+ <section data-pitch-panel="offers"><label class="wp-search-label">Rebsorte filtern<select data-pitch-filter><option value="">Alle</option>{[...new Set(demo.offers.map(o=>o.grape))].map(g=><option>{g}</option>)}</select></label><div class="pitch-table-wrap"><table><thead><tr><th>Partie</th><th>Wein</th><th>Herkunft</th><th>Menge</th><th>Modellpreis</th><th>Status</th></tr></thead><tbody>{demo.offers.map(o=><tr data-pitch-offer={o.grape}><td>{o.id}</td><td>{o.grape} {o.year}</td><td>{o.origin}</td><td>{o.liters.toLocaleString('de-DE')} l</td><td>{o.price.toLocaleString('de-DE',{minimumFractionDigits:2})} €/l</td><td>{o.status}</td></tr>)}</tbody></table></div></section>
+ <section data-pitch-panel="needs" hidden><div class="pitch-table-wrap"><table><thead><tr><th>Bedarf</th><th>Wein</th><th>Zielmenge</th><th>Lieferfenster</th><th>Status</th></tr></thead><tbody>{demo.needs.map(n=><tr><td>{n.id}</td><td>{n.grape}</td><td>{n.liters.toLocaleString('de-DE')} l</td><td>{n.window}</td><td>{n.status}</td></tr>)}</tbody></table></div></section>
+ <section data-pitch-panel="matches" hidden><h3>Passende Modellpartien auswählen</h3><p>Beispielbedarf: 60.000 Liter Riesling, ausschließlich Simulation.</p><div class="pitch-match-list">{demo.offers.filter(o=>o.grape==='Riesling').map(o=><label><input type="checkbox" data-match-volume={o.liters}/><span><strong>{o.id} · {o.origin}</strong><small>{o.liters.toLocaleString('de-DE')} l · {o.status}</small></span></label>)}</div><div class="pitch-progress"><div data-pitch-progress style="width:0%"></div></div><p data-pitch-match-result role="status">0 von 60.000 l ausgewählt.</p><button class="wp-action" type="button" data-pitch-confirm disabled>Vermittlung im Demo-Modus abschließen</button><button class="wp-action pitch-reset" type="button" data-pitch-reset>Zurücksetzen</button><p data-pitch-confirmation role="status"></p></section>
+ <p class="pitch-note">Keine Echtdaten, kein Login, kein Versand, keine Speicherung. Alle Aktionen sind lokale Simulationen.</p>
+</div></section>
+<section class="re-public-section"><h2>Weitere Perspektiven der Präsentation</h2><p>Die vorhandene Demo-Zentrale enthält zusätzliche simulierte Winzer-, Abnehmer- und interne Verwaltungsansichten. Diese sind nicht zugriffsgeschützt und dürfen ausschließlich mit Testdaten verwendet werden.</p><a class="re-link" href={base+'demo/'}>Bestehende Rollen-Demo öffnen →</a></section>
+</PublicLayout>
+<script>
+document.querySelectorAll<HTMLElement>('[data-pitch-dashboard]').forEach(root=>{
+ const tabs=root.querySelectorAll<HTMLButtonElement>('[data-pitch-tab]');
+ tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(t=>t.setAttribute('aria-pressed',String(t===b)));root.querySelectorAll<HTMLElement>('[data-pitch-panel]').forEach(p=>p.hidden=p.dataset.pitchPanel!==b.dataset.pitchTab);}));
+ const filter=root.querySelector<HTMLSelectElement>('[data-pitch-filter]');
+ filter?.addEventListener('change',()=>root.querySelectorAll<HTMLElement>('[data-pitch-offer]').forEach(r=>r.hidden=!!filter.value&&filter.value!==r.dataset.pitchOffer));
+ const checks=Array.from(root.querySelectorAll<HTMLInputElement>('[data-match-volume]'));
+ const result=root.querySelector<HTMLElement>('[data-pitch-match-result]');
+ const bar=root.querySelector<HTMLElement>('[data-pitch-progress]');
+ const confirm=root.querySelector<HTMLButtonElement>('[data-pitch-confirm]');
+ const message=root.querySelector<HTMLElement>('[data-pitch-confirmation]');
+ const refresh=()=>{const n=checks.filter(c=>c.checked).reduce((s,c)=>s+Number(c.dataset.matchVolume),0);if(result)result.textContent=n.toLocaleString('de-DE')+' von 60.000 l ausgewählt.';if(bar)bar.style.width=Math.min(n/60000*100,100)+'%';if(confirm)confirm.disabled=n!==60000;if(message)message.textContent='';};
+ checks.forEach(c=>c.addEventListener('change',refresh));confirm?.addEventListener('click',()=>{if(message)message.textContent='Demo-Vorgang abgeschlossen. Es wurden keine Verträge erstellt oder Daten übermittelt.';});root.querySelector('[data-pitch-reset]')?.addEventListener('click',()=>{checks.forEach(c=>c.checked=false);refresh();});
+});
+</script>

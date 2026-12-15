@@ -19,3 +19,8 @@ const {calculateTrade}=await import('../src/lib/public-trade.mjs');
 assert.deepEqual(calculateTrade({liters:25000,price:80,unit:'hl',fee:2,freight:100,capacity:24000}),{hectoliters:250,perLiter:0.8,goods:20000,commission:400,total:20500,totalPerLiter:0.82,trips:2});
 assert.throws(()=>calculateTrade({liters:0,price:1,unit:'l',fee:0,freight:0,capacity:10}));
 console.log('Public module and calculator checks passed.');
+
+for(const f of ['src/data/presentation-demo.ts','src/pages/partner-demo.astro','src/pages/praxis.astro'])assert.ok(existsSync(f));
+assert.ok(read('src/layouts/BaseLayout.astro').includes('Präsentationsdemo'));
+assert.ok(read('src/pages/partner-demo.astro').includes('keine Speicherung'));
+assert.ok(read('src/components/PitchProfile.astro').includes('keine bestätigten Unternehmenszahlen'));

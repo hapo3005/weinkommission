@@ -1,0 +1,5 @@
+---
+import {presentationDemo as demo} from '../data/presentation-demo';
+const base=import.meta.env.BASE_URL.replace(/\/?$/,'/');
+---
+{demo.enabled && <section class="pitch-profile" aria-labelledby="pitch-profile-heading"><div class="pitch-head"><div><p class="wp-overline">UNTERNEHMEN / PRÄSENTATION</p><h2 id="pitch-profile-heading">Verbindungen, die zählen.</h2></div><p class="pitch-tag">Fiktive Beispielkennzahlen</p></div><div class="pitch-metrics">{demo.metrics.map(m=><div><strong>{m.value} <small>{m.unit}</small></strong><span>{m.label}</span></div>)}</div><p class="pitch-note">Illustrative Werte für die Präsentation; keine bestätigten Unternehmenszahlen.</p><a class="re-link" href={base+'unternehmen/'}>Menschen und Geschichte entdecken →</a></section>}
