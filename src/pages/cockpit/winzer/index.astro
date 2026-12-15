@@ -81,7 +81,7 @@ const openCount = partners.filter(p => p.status === 'waiting' || p.status === 'e
           <span class="state-dot pending"></span>
           <div><strong>Partnerkartei</strong><small>Testdaten · Import offen</small></div>
         </div>
-        <a class="back-link" href={`${base}cockpit/`}>← Cockpit</a>
+        <a class="back-link" href={`${base}cockpit/`}>Cockpit</a>
       </div>
     </aside>
 
@@ -132,7 +132,7 @@ const openCount = partners.filter(p => p.status === 'waiting' || p.status === 'e
             <p class="overline">Portalzugänge</p>
             <h2 id="access-title">Einladungen & Registrierungen</h2>
           </div>
-          <a class="quiet-button access-demo-link" href={`${base}winzer/registrieren/`}>Registrierungsdemo öffnen →</a>
+          <a class="quiet-button access-demo-link" href={`${base}winzer/registrieren/`}>Registrierungsdemo öffnen</a>
         </div>
 
         <div class="access-empty" data-access-empty>
@@ -237,7 +237,7 @@ const openCount = partners.filter(p => p.status === 'waiting' || p.status === 'e
                   )}
                 </span>
 
-                <span class="partner-open">Betriebsakte öffnen →</span>
+                <span class="partner-open">Betriebsakte öffnen</span>
               </a>
             );
           })}
@@ -304,7 +304,7 @@ const openCount = partners.filter(p => p.status === 'waiting' || p.status === 'e
         const stateLabel = request.status === 'approved' ? 'Freigegeben' : request.status === 'rejected' ? 'Abgelehnt' : 'Prüfung';
         const membership = request.blueBandClaimed ? 'Blaues Band angegeben · unbestätigt' : 'keine Verbundangabe';
         const actions = request.status === 'approved'
-          ? `<a class="access-action primary" href="${import.meta.env.BASE_URL}winzer/registrieren/?invite=${encodeURIComponent(request.growerId)}">Einladung öffnen →</a>`
+          ? `<a class="access-action primary" href="${import.meta.env.BASE_URL}winzer/registrieren/?invite=${encodeURIComponent(request.growerId)}">Einladung öffnen</a>`
           : request.status === 'rejected'
             ? `<span class="access-decision">keine weitere Aktion</span>`
             : `<div class="access-actions">
@@ -428,7 +428,7 @@ const openCount = partners.filter(p => p.status === 'waiting' || p.status === 'e
               <em>Portalzugang / Stammdaten</em>
             </span>
           </span>
-          <span class="partner-open">Einladung →</span>
+          <span class="partner-open">Einladung</span>
         `;
         list.appendChild(row);
       });

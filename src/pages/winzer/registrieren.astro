@@ -26,20 +26,20 @@ const base = import.meta.env.BASE_URL;
       <section class="onboarding-intro" data-landing>
         <p class="eyebrow">Digital zusammenarbeiten</p>
         <h1>Ihr Zugang zur<br />Weinkommission.</h1>
-        <p>Bestehende Partner aktivieren ihren Zugang über eine persönliche Einladung. Neue Betriebe können eine Zusammenarbeit anfragen. Bitte ausschließlich fiktive Daten eingeben.</p><a href={`${base}erzeuger/`}>← Zum Erzeugerservice</a>
+        <p>Bestehende Partner aktivieren ihren Zugang über eine persönliche Einladung. Neue Betriebe können eine Zusammenarbeit anfragen. Bitte ausschließlich fiktive Daten eingeben.</p><a href={`${base}erzeuger/`}>Zum Erzeugerservice</a>
 
         <div class="entry-options">
           <button class="entry-card invited" type="button" data-start-invite>
             <span class="entry-kicker">Bereits Partner?</span>
             <strong>Einladung verwenden</strong>
             <p>Bestehende Betriebsakte verbinden, Daten prüfen und Zugang aktivieren.</p>
-            <em>Weiter →</em>
+            <em>Weiter</em>
           </button>
           <button class="entry-card new" type="button" data-start-request>
             <span class="entry-kicker">Noch kein Partner?</span>
             <strong>Zusammenarbeit anfragen</strong>
             <p>Nur die wichtigsten Angaben senden. Nadine oder Roland prüfen die Anfrage.</p>
-            <em>Anfrage starten →</em>
+            <em>Anfrage starten</em>
           </button>
         </div>
 
@@ -48,13 +48,13 @@ const base = import.meta.env.BASE_URL;
             <strong>Demo-Einladung testen</strong>
             <small>Öffnet einen bereits bekannten Testbetrieb.</small>
           </div>
-          <a href={`${base}winzer/registrieren/?invite=TEST-001`}>TEST-001 öffnen →</a>
+          <a href={`${base}winzer/registrieren/?invite=TEST-001`}>TEST-001 öffnen</a>
         </div>
       </section>
 
       <section class="flow-shell" data-invite-flow hidden>
         <div class="flow-top">
-          <button class="back-link" type="button" data-flow-home>← Zur Auswahl</button>
+          <button class="back-link" type="button" data-flow-home>Zur Auswahl</button>
           <span class="flow-type">Einladung · bestehender Partner</span>
         </div>
 
@@ -86,7 +86,7 @@ const base = import.meta.env.BASE_URL;
             <small class="form-error" data-invite-code-error hidden>Dieser Demo-Einladungscode existiert nicht.</small>
           </label>
 
-          <button class="primary-action" type="button" data-invite-next="2">Betrieb bestätigen →</button>
+          <button class="primary-action" type="button" data-invite-next="2">Betrieb bestätigen</button>
         </article>
 
         <article class="flow-step" data-invite-step="2" hidden>
@@ -121,7 +121,7 @@ const base = import.meta.env.BASE_URL;
           </label>
 
           <p class="form-error" data-verify-error hidden>Für die Demo bitte Kontakt angeben und den Code 642731 verwenden.</p>
-          <button class="primary-action" type="button" data-verify>Identität bestätigen →</button>
+          <button class="primary-action" type="button" data-verify>Identität bestätigen</button>
         </article>
 
         <article class="flow-step" data-invite-step="3" hidden>
@@ -147,7 +147,7 @@ const base = import.meta.env.BASE_URL;
           </label>
 
           <p class="form-error" data-review-error hidden>Bitte die Betriebsdaten bestätigen.</p>
-          <button class="primary-action" type="button" data-activate>Zugang aktivieren →</button>
+          <button class="primary-action" type="button" data-activate>Zugang aktivieren</button>
         </article>
 
         <article class="flow-step success-step" data-invite-step="4" hidden>
@@ -162,7 +162,7 @@ const base = import.meta.env.BASE_URL;
             <div><span>Zugang</span><strong>mit Bestand verknüpft</strong></div>
           </div>
 
-          <a class="primary-action link-action" href={`${base}winzer/profil/`}>Betriebsprofil vervollständigen →</a>
+          <a class="primary-action link-action" href={`${base}winzer/profil/`}>Betriebsprofil vervollständigen</a>
           <a class="secondary-action link-action" href={`${base}winzer/`}>Später zum Winzerportal</a>
           <button class="secondary-action" type="button" data-reset-demo>Demo zurücksetzen</button>
         </article>
@@ -170,7 +170,7 @@ const base = import.meta.env.BASE_URL;
 
       <section class="flow-shell" data-request-flow hidden>
         <div class="flow-top">
-          <button class="back-link" type="button" data-flow-home>← Zur Auswahl</button>
+          <button class="back-link" type="button" data-flow-home>Zur Auswahl</button>
           <span class="flow-type">Neue Kooperationsanfrage</span>
         </div>
 
@@ -200,12 +200,12 @@ const base = import.meta.env.BASE_URL;
             <p class="form-error" data-request-step1-error hidden>Bitte die mit * markierten Angaben vollständig ausfüllen.</p>
             <div class="demo-form-actions">
               <button class="secondary-action" type="button" data-fill-request-demo>Demo-Daten einsetzen</button>
-              <button class="primary-action" type="button" data-request-next>Weiter zum Weinbauprofil →</button>
+              <button class="primary-action" type="button" data-request-next>Weiter zum Weinbauprofil</button>
             </div>
           </div>
 
           <div data-request-step="2" hidden>
-            <button class="back-button request-back" type="button" data-request-back>← Betrieb & Kontakt</button>
+            <button class="back-button request-back" type="button" data-request-back>Betrieb & Kontakt</button>
             <p class="eyebrow">Neue Zusammenarbeit · Schritt 2</p>
             <h2>Was können Sie anbieten?</h2>
             <p class="step-copy">Noch keine vollständige Partiemeldung – nur ein Profil, mit dem die Weinkommission den Betrieb sinnvoll einordnen und später passende Bedarfe zuordnen kann.</p>
@@ -275,7 +275,7 @@ const base = import.meta.env.BASE_URL;
             <p class="form-error" data-request-error hidden>Bitte mindestens eine Rebsorte oder Angebotsart auswählen und die Angaben bestätigen.</p>
             <div class="demo-form-actions">
               <button class="secondary-action" type="button" data-fill-profile-demo>Demo-Profil einsetzen</button>
-              <button class="primary-action" type="button" data-submit-request>Anfrage senden →</button>
+              <button class="primary-action" type="button" data-submit-request>Anfrage senden</button>
             </div>
           </div>
         </article>

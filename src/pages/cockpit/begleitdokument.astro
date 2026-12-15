@@ -15,7 +15,7 @@ const base = import.meta.env.BASE_URL;
   <div class="document-app">
     <header class="document-header">
       <div class="document-header-inner">
-        <a class="document-back" href={`${base}cockpit/`}>← Cockpit</a>
+        <a class="document-back" href={`${base}cockpit/`}>Cockpit</a>
         <div>
           <p class="overline">Weinkommission Porn · Arbeitsvorgang</p>
           <h1>Begleitdokument vollständig bearbeiten</h1>
@@ -58,7 +58,7 @@ const base = import.meta.env.BASE_URL;
             <div class="transport-form">
               <section class="info-block workflow-section" id="participants" data-section="participants">
                 <div class="block-head">
-                  <div><span class="block-index">A</span><h3>Beteiligte & Referenz</h3></div>
+                  <div><h3>Beteiligte & Referenz</h3></div>
                   <span class="section-state" data-section-state="participants">wird geprüft</span>
                 </div>
                 <p class="block-help">Stammdaten werden aus der Betriebsakte übernommen. Nadine ändert sie nur, wenn dieser Transport davon abweicht.</p>
@@ -101,15 +101,15 @@ const base = import.meta.env.BASE_URL;
 
               <section class="info-block workflow-section" id="products" data-section="products">
                 <div class="block-head">
-                  <div><span class="block-index">B</span><h3>Erzeugnisse / Partien</h3></div>
+                  <div><h3>Erzeugnisse / Partien</h3></div>
                   <span class="section-state" data-section-state="products">wird geprüft</span>
                 </div>
                 <p class="block-help">Eine Sendung kann mehrere Partien enthalten. Für Rheinland-Pfalz bildet das Cockpit bis zu drei Positionen pro Begleitvorgang ab; jede Partie wird separat fachlich geprüft.</p>
 
-                <div class="product-tabs" role="tablist" aria-label="Partien">
-                  <button type="button" class="product-tab active" data-product-tab="1">Partie 1 <span data-product-tab-state="1">●</span></button>
-                  <button type="button" class="product-tab" data-product-tab="2">Partie 2 <span data-product-tab-state="2">○</span></button>
-                  <button type="button" class="product-tab" data-product-tab="3">Partie 3 <span data-product-tab-state="3">○</span></button>
+                <div class="product-tabs" role="group" aria-label="Partie auswählen">
+                  <button type="button" class="product-tab active" data-product-tab="1" aria-pressed="true">Partie 1 <span data-product-tab-state="1">●</span></button>
+                  <button type="button" class="product-tab" data-product-tab="2" aria-pressed="false">Partie 2 <span data-product-tab-state="2">○</span></button>
+                  <button type="button" class="product-tab" data-product-tab="3" aria-pressed="false">Partie 3 <span data-product-tab-state="3">○</span></button>
                 </div>
 
                 <div class="product-panel active" data-product-panel="1" data-product-active="true">
@@ -208,7 +208,7 @@ const base = import.meta.env.BASE_URL;
 
               <section class="info-block workflow-section" id="transport" data-section="transport">
                 <div class="block-head">
-                  <div><span class="block-index">C</span><h3>Transport</h3></div>
+                  <div><h3>Transport</h3></div>
                   <span class="section-state" data-section-state="transport">2 Angaben offen</span>
                 </div>
                 <p class="block-help">Die endgültige Menge steht erst nach der Verladung fest. Transportdaten werden unmittelbar vor Beginn der Beförderung final geprüft.</p>
@@ -233,7 +233,7 @@ const base = import.meta.env.BASE_URL;
 
               <section class="info-block workflow-section" id="review" data-section="review">
                 <div class="block-head">
-                  <div><span class="block-index">D</span><h3>Abschlussprüfung</h3></div>
+                  <div><h3>Abschlussprüfung</h3></div>
                   <span class="section-state" data-section-state="review">noch nicht sendebereit</span>
                 </div>
 
@@ -612,7 +612,7 @@ const base = import.meta.env.BASE_URL;
 
     document.querySelectorAll('[data-product-tab]').forEach(btn => btn.addEventListener('click', () => {
       const target=btn.dataset.productTab;
-      document.querySelectorAll('[data-product-tab]').forEach(x => x.classList.toggle('active', x===btn));
+      document.querySelectorAll('[data-product-tab]').forEach(x => { x.classList.toggle('active', x===btn); x.setAttribute('aria-pressed',String(x===btn)); });
       document.querySelectorAll('[data-product-panel]').forEach(panel => {
         const active=panel.dataset.productPanel===target;
         panel.hidden=!active;
@@ -649,7 +649,7 @@ const base = import.meta.env.BASE_URL;
     });
 
     document.querySelector('[data-open-transport]').addEventListener('click', () => document.querySelector('#participants').scrollIntoView({behavior:'smooth'}));
-    document.querySelector('[data-focus-transport]').addEventListener('click', () => document.querySelector('#transport').scrollIntoView({behavior:'smooth'}));
+
 
     hydrateFromWorkflow();
     updateState();

@@ -40,7 +40,7 @@ const base = import.meta.env.BASE_URL;
           <p data-task-summary>Hier erscheint nur, was Ihre Rückmeldung benötigt.</p>
           <span class="today-status" data-task-status>—</span>
         </div>
-        <button class="portal2-primary today-button" type="button" data-open-task>Jetzt erledigen →</button>
+        <button class="portal2-primary today-button" type="button" data-open-task>Jetzt erledigen</button>
       </section>
 
       <section class="portal2-overview dashboard-stats" aria-label="Mein Betrieb auf einen Blick">
@@ -86,7 +86,7 @@ const base = import.meta.env.BASE_URL;
       </section>
 
       <section class="portal2-edit task-editor" data-task-editor hidden>
-        <button class="portal2-back" type="button" data-close-task>← Zur Übersicht</button>
+        <button class="portal2-back" type="button" data-close-task>Zur Übersicht</button>
         <p class="portal2-eyebrow" data-editor-kicker>Rückmeldung</p>
         <h2 data-editor-title>Angaben bestätigen</h2>
         <p data-editor-copy>Bitte prüfen Sie die vorbereiteten Angaben. Sie müssen nichts erneut vollständig eingeben.</p>
@@ -108,7 +108,7 @@ const base = import.meta.env.BASE_URL;
           <span data-confirm-copy>Die aktuell hinterlegten Angaben sind korrekt.</span>
         </label>
         <p class="portal2-error" data-task-error hidden>Bitte die erforderlichen Angaben ergänzen und bestätigen.</p>
-        <button class="portal2-primary" type="button" data-save-task>Rückmeldung senden →</button>
+        <button class="portal2-primary" type="button" data-save-task>Rückmeldung senden</button>
       </section>
 
       <section class="portal2-section" id="lots">
@@ -164,7 +164,7 @@ const base = import.meta.env.BASE_URL;
         </div>
 
         <p class="portal2-error" data-new-lot-error hidden>Bitte Jahrgang und verfügbare Menge vollständig angeben.</p>
-        <button class="portal2-primary" type="button" data-save-lot>Partie melden →</button>
+        <button class="portal2-primary" type="button" data-save-lot>Partie melden</button>
       </dialog>
 
       <section class="portal2-profile-card dashboard-profile" id="profile">
@@ -176,7 +176,7 @@ const base = import.meta.env.BASE_URL;
         <div class="portal2-profile-meter">
           <strong data-profile-percent>0 %</strong>
           <div><i data-profile-bar></i></div>
-          <a href={`${base}winzer/profil/`} data-profile-route data-profile-link>Betriebsprofil öffnen →</a>
+          <a href={`${base}winzer/profil/`} data-profile-route data-profile-link>Betriebsprofil öffnen</a>
         </div>
       </section>
     </main>
@@ -256,7 +256,7 @@ const base = import.meta.env.BASE_URL;
     document.querySelector('[data-profile-copy]').textContent = profilePct >= 100
       ? 'Grundprofil vollständig. Änderungen können jederzeit aktualisiert werden.'
       : 'Für bessere Zuordnung fehlen noch Angaben im Betriebsprofil.';
-    document.querySelector('[data-profile-link]').textContent = profilePct >= 100 ? 'Betriebsprofil öffnen →' : 'Betriebsprofil vervollständigen →';
+    document.querySelector('[data-profile-link]').textContent = profilePct >= 100 ? 'Betriebsprofil öffnen' : 'Betriebsprofil vervollständigen';
 
     const todayCard = document.querySelector('[data-current-task]');
     const todayButton = document.querySelector('[data-open-task]');
@@ -288,7 +288,7 @@ const base = import.meta.env.BASE_URL;
         todayCard.classList.add('needs-action');
       } else if (transportRow) {
         taskMode = 'loading';
-        setText('[data-today-mark]', '↗');
+        setText('[data-today-mark]', '');
         setText('[data-task-title]', 'Verladedaten ergänzen.');
         setText('[data-task-summary]', transportRow.lotId + ' · ' + formatLiters(transportRow.allocatedVolume) + ' für ' + demoRequirement.buyer + ' zugeteilt.');
         todayCard.classList.add('needs-action');
@@ -298,7 +298,7 @@ const base = import.meta.env.BASE_URL;
         setText('[data-task-title]', 'Aktuell keine Rückmeldung erforderlich.');
         setText('[data-task-summary]', formatLiters(allocatedVolume) + ' sind einem laufenden Bedarf zugeteilt. Die Kommission übernimmt die nächsten Schritte.');
         todayCard.classList.add('clear');
-        todayButton.textContent = 'Vorgang ansehen →';
+        todayButton.textContent = 'Vorgang ansehen';
       } else {
         setText('[data-today-mark]', '✓');
         setText('[data-task-title]', 'Heute ist nichts offen.');

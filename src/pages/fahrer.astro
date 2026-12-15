@@ -84,7 +84,7 @@ const first = assignments[0];
                 data-lot={transport.lotId}
                 data-volume={transport.volume}
                 data-sequence={index + 1}
-              >Tour öffnen →</button>
+              >Tour öffnen</button>
             </article>
           ))}
         </div>
@@ -127,7 +127,7 @@ const first = assignments[0];
         <p class="ext-error" data-driver-error hidden>Bitte tatsächliche Literzahl, Kennzeichen, Fahrer und Abholzeit angeben.</p>
         <div class="ext-actions">
           <button class="ext-secondary" type="button" data-close-driver>Abbrechen</button>
-          <button class="ext-primary" type="button" data-confirm-driver>Abholung bestätigen →</button>
+          <button class="ext-primary" type="button" data-confirm-driver>Abholung bestätigen</button>
         </div>
       </dialog>
 
@@ -207,7 +207,7 @@ const first = assignments[0];
               data-volume="${transport.volume}"
               data-sequence="${index + 1}"
               ${confirmed ? 'disabled' : ''}
-            >${confirmed ? 'Abholung bestätigt ✓' : 'Tour öffnen →'}</button>
+            >${confirmed ? 'Abholung bestätigt ✓' : 'Tour öffnen'}</button>
           </article>`;
       }).join('') : `
         <div class="ext-success">

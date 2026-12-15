@@ -40,7 +40,7 @@ const dateLabel = new Intl.DateTimeFormat('de-DE', {
         <a class="active" href={`${base}cockpit/`} aria-current="page"><span class="nav-icon">⌂</span><span>Übersicht</span></a>
         <a href={`${base}cockpit/winzer/`}><span class="nav-icon">○</span><span>Winzer</span></a>
         <a href={`${base}cockpit/grossbedarf/`}><span class="nav-icon">◎</span><span>Großbedarf</span></a>
-        <a href={`${base}cockpit/grossbedarf/#transporte`}><span class="nav-icon">↗</span><span>Transporte</span></a>
+        <a href={`${base}cockpit/grossbedarf/#transporte`}><span>Transporte</span></a>
         <a href={`${base}cockpit/begleitdokument/`}><span class="nav-icon">▤</span><span>Begleitdokumente</span></a>
       </nav>
 
@@ -49,7 +49,7 @@ const dateLabel = new Intl.DateTimeFormat('de-DE', {
           <span class="state-dot pending"></span>
           <div><strong>Demo-System</strong><small>Testdaten · noch ohne Backend</small></div>
         </div>
-        <a class="back-link" href={base}>← Öffentliche Website</a>
+        <a class="back-link" href={base}>Öffentliche Website</a>
       </div>
     </aside>
 
@@ -113,7 +113,7 @@ const dateLabel = new Intl.DateTimeFormat('de-DE', {
                       <strong>{task.task}</strong>
                       <small>{task.growerName} · {task.lotId}</small>
                     </div>
-                    <em>Winzer →</em>
+                    <em>Winzer</em>
                   </a>
                 ))}
                 {topExceptions.map(item => (
@@ -123,7 +123,7 @@ const dateLabel = new Intl.DateTimeFormat('de-DE', {
                       <strong>Ausnahme prüfen</strong>
                       <small>{item.growerName} · {item.detail}</small>
                     </div>
-                    <em>Prüfen →</em>
+                    <em>Prüfen</em>
                   </a>
                 ))}
               </>
@@ -146,7 +146,7 @@ const dateLabel = new Intl.DateTimeFormat('de-DE', {
             <p class="overline">Laufender Großbedarf</p>
             <h2 data-home-requirement-title>{demoRequirement.buyer} × {demoRequirement.supplierGroup}</h2>
           </div>
-          <a class="home-link" href={`${base}cockpit/grossbedarf/`}>Vorgang öffnen →</a>
+          <a class="home-link" href={`${base}cockpit/grossbedarf/`}>Vorgang öffnen</a>
         </div>
 
         <div class="need-card">
@@ -173,7 +173,7 @@ const dateLabel = new Intl.DateTimeFormat('de-DE', {
             <p class="overline">Transporte & Dokumente</p>
             <h2>Was als Nächstes bewegt wird.</h2>
           </div>
-          <a class="home-link" href={`${base}cockpit/grossbedarf/#transporte`}>Alle Transporte →</a>
+          <a class="home-link" href={`${base}cockpit/grossbedarf/#transporte`}>Alle Transporte</a>
         </div>
 
         <div class="transport-home-list" data-home-transport-list>
@@ -184,7 +184,7 @@ const dateLabel = new Intl.DateTimeFormat('de-DE', {
               <em class:list={['transport-home-state', transport.state]}>
                 {transport.state === 'document-ready' ? 'Dokument vorbereitet' : transport.state === 'prepared' ? 'Transport vorbereitet' : 'Verladedaten fehlen'}
               </em>
-              <span class="transport-home-open">→</span>
+              
             </a>
           ))}
         </div>
@@ -196,7 +196,7 @@ const dateLabel = new Intl.DateTimeFormat('de-DE', {
             <p class="overline">Portalzugänge</p>
             <h2>Registrierungen & Einladungen</h2>
           </div>
-          <a class="home-link" href={`${base}cockpit/winzer/`}>Winzerkartei →</a>
+          <a class="home-link" href={`${base}cockpit/winzer/`}>Winzerkartei</a>
         </div>
 
         <div class="home-access-empty" data-home-access-empty>
@@ -212,7 +212,7 @@ const dateLabel = new Intl.DateTimeFormat('de-DE', {
             <p class="overline">Externe Partneraktivität</p>
             <h2>Neue Bedarfe & bestätigte Abholungen</h2>
           </div>
-          <a class="home-link" href={`${base}demo/`}>Externe Rollen ansehen →</a>
+          <a class="home-link" href={`${base}demo/`}>Externe Rollen ansehen</a>
         </div>
 
         <div class="home-access-empty" data-external-empty>
@@ -227,9 +227,9 @@ const dateLabel = new Intl.DateTimeFormat('de-DE', {
           <div><p class="overline">Schnellzugriff</p><h2>Direkt in den Arbeitsbereich.</h2></div>
         </div>
         <div class="quick-home-grid">
-          <a href={`${base}cockpit/winzer/`}><strong>Winzerkartei</strong><small>Betriebe, Profile, Partien und Portalzugänge</small><span>→</span></a>
-          <a href={`${base}cockpit/grossbedarf/`}><strong>Großbedarf</strong><small>Matching, Zuteilung und Ausnahmen</small><span>→</span></a>
-          <a href={`${base}cockpit/begleitdokument/`}><strong>Begleitdokumente</strong><small>Dokumentdaten prüfen und vorbereiten</small><span>→</span></a>
+          <a href={`${base}cockpit/winzer/`}><strong>Winzerkartei</strong><small>Betriebe, Profile, Partien und Portalzugänge</small></a>
+          <a href={`${base}cockpit/grossbedarf/`}><strong>Großbedarf</strong><small>Matching, Zuteilung und Ausnahmen</small></a>
+          <a href={`${base}cockpit/begleitdokument/`}><strong>Begleitdokumente</strong><small>Dokumentdaten prüfen und vorbereiten</small></a>
         </div>
       </section>
     </main>
@@ -291,13 +291,13 @@ const dateLabel = new Intl.DateTimeFormat('de-DE', {
         <a class="home-task waiting" href="${import.meta.env.BASE_URL}cockpit/winzer/${encodeURIComponent(task.growerId)}/">
           <span>↻</span>
           <div><strong>${escapeHtml(task.task)}</strong><small>${escapeHtml(task.growerName)} · ${escapeHtml(task.lotId)}</small></div>
-          <em>Winzer →</em>
+          <em>Winzer</em>
         </a>`);
       const exceptionItems = liveModel.exceptions.slice(0,Math.max(0,5-taskItems.length)).map(item => `
         <a class="home-task exception" href="${import.meta.env.BASE_URL}cockpit/winzer/${encodeURIComponent(item.growerId)}/">
           <span>!</span>
           <div><strong>Ausnahme prüfen</strong><small>${escapeHtml(item.growerName)} · ${escapeHtml(item.detail)}</small></div>
-          <em>Prüfen →</em>
+          <em>Prüfen</em>
         </a>`);
       const attentionItems = [...taskItems,...exceptionItems];
       attention.innerHTML = attentionItems.length ? attentionItems.join('') : `
@@ -321,7 +321,7 @@ const dateLabel = new Intl.DateTimeFormat('de-DE', {
             <span class="transport-home-id">${escapeHtml(transport.transportId)}</span>
             <div><strong>${escapeHtml(transport.growerName)}</strong><small>${escapeHtml(transport.lotId)} · ${format(transport.volume)}</small></div>
             <em class="transport-home-state ${confirmed ? 'document-ready' : escapeHtml(transport.state)}">${label}</em>
-            <span class="transport-home-open">→</span>
+            
           </a>`;
       }).join('');
     }
@@ -366,7 +366,7 @@ const dateLabel = new Intl.DateTimeFormat('de-DE', {
     buyerRequests.slice(0, 5).forEach(request => {
       const status = request.status === 'accepted' ? 'Übernommen' : request.status === 'rejected' ? 'Abgelehnt' : 'Prüfung';
       const action = request.status === 'accepted'
-        ? `<a class="external-action" href="${import.meta.env.BASE_URL}cockpit/grossbedarf/?request=${encodeURIComponent(request.id)}">Beschaffung öffnen →</a>`
+        ? `<a class="external-action" href="${import.meta.env.BASE_URL}cockpit/grossbedarf/?request=${encodeURIComponent(request.id)}">Beschaffung öffnen</a>`
         : request.status === 'rejected'
           ? `<span class="external-decision">keine weitere Aktion</span>`
           : `<div class="external-actions">

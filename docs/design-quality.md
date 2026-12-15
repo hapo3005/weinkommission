@@ -40,3 +40,6 @@ Vorheriger Browserlauf: 80 Prüfungen, 9 Befunde: Kontraste im Winzerportal und 
 
 ## Visuelle Reduktion: keine generischen KI-Signaturen
 Keine künstlichen Abschnittsziffern, dekorativen Pfeile an Textlinks, nummerierten Kachelserien, farbig hervorgehobenen Satzpunkte oder wiederholten grafischen Platzhalter. Eindeutige Textlinks, klar erkennbare Aktionen, echte Fotos, typografische Hierarchie und Weißraum. Fachliche Mengen, Jahre, Vorgangsnummern, notwendige Prozessschritte und funktionale Symbole bleiben. Keine Kopie von Apple oder Porsche. Reduktionsprüfung zusätzlich zur bestehenden technischen und manuellen Abnahme.
+
+## Operative Reduktion und Befundkorrekturen
+Entfernt: wiederholte Pfeile in Beschriftungen, dekorative Ablaufziffern in der Automationsdarstellung, Buchstabenmarker der Dokumentmaske. Fachliche Vorgangsdaten und echte Statuskennzeichnungen bleiben. Zuteilungsübersicht: explizite Spalten-/Zellrollen und echte Links, Produktwahl als beschriftete Schaltflächengruppe mit Auswahlzustand. Ungültiger Listener für nicht vorhandenen Transport-Button entfernt. Zusätzliche Kontrastkorrekturen in älteren Ansichten. Der vorherige vollständige Prüflauf meldete 44 Befunde bei 116 Prüfungen; erneuter Lauf muss die Korrekturen bestätigen.

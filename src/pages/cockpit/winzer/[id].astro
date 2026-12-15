@@ -58,7 +58,7 @@ const profileStatusClass =
   <div class="profile-app">
     <header class="profile-header">
       <div class="profile-header-inner">
-        <a class="profile-back" href={`${base}cockpit/winzer/`}>← Winzerübersicht</a>
+        <a class="profile-back" href={`${base}cockpit/winzer/`}>Winzerübersicht</a>
         <div class="profile-title">
           <p class="overline">Interne Betriebsakte · synthetischer Testdatensatz</p>
           <h1>{grower.growerName}</h1>
@@ -228,7 +228,7 @@ const profileStatusClass =
                   <span>Status</span>
                   <strong>{transport.state === 'document-ready' ? 'Begleitdokument vorbereitet' : transport.state === 'prepared' ? 'Transport vorbereitet' : 'Verladedaten fehlen'}</strong>
                 </div>
-                <a href={`${base}cockpit/begleitdokument/?transport=${encodeURIComponent(transport.transportId)}`}>Vorgang öffnen →</a>
+                <a href={`${base}cockpit/begleitdokument/?transport=${encodeURIComponent(transport.transportId)}`}>Vorgang öffnen</a>
               </article>
             ))}
           </div>
@@ -404,7 +404,7 @@ const profileStatusClass =
             <span>Status</span>
             <strong>${transport.state === 'document-ready' ? 'Begleitdokument vorbereitet' : transport.state === 'prepared' ? 'Transport vorbereitet' : 'Verladedaten fehlen'}</strong>
           </div>
-          <a href="${import.meta.env.BASE_URL}cockpit/begleitdokument/?transport=${encodeURIComponent(transport.transportId)}">Vorgang öffnen →</a>
+          <a href="${import.meta.env.BASE_URL}cockpit/begleitdokument/?transport=${encodeURIComponent(transport.transportId)}">Vorgang öffnen</a>
         </article>`).join('');
     }
 

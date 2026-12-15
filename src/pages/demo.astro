@@ -77,8 +77,8 @@ const scenarios = scenarioCandidates.map(item => {
             ))}
           </select>
         </label>
-        <button type="button" data-open-grower>Als Winzer öffnen →</button>
-        <button type="button" class="internal-button" data-open-internal>Interne Betriebsakte →</button>
+        <button type="button" data-open-grower>Als Winzer öffnen</button>
+        <button type="button" class="internal-button" data-open-internal>Interne Betriebsakte</button>
       </div>
 
       <div class="demo-scenarios">
@@ -87,7 +87,7 @@ const scenarios = scenarioCandidates.map(item => {
             <span>{scenario.label}</span>
             <strong>{scenario.grower.growerName}</strong>
             <small>{scenario.note}</small>
-            <em>{scenario.grower.growerId} →</em>
+            <em>{scenario.grower.growerId}</em>
           </a>
         ))}
       </div>
@@ -103,7 +103,7 @@ const scenarios = scenarioCandidates.map(item => {
           <span>Sie sehen Ausnahmen und offene Rückmeldungen</span>
           <span>Sie steuern und kontrollieren die Prozesse</span>
         </div>
-        <strong>Interne Oberfläche öffnen →</strong>
+        <strong>Interne Oberfläche öffnen</strong>
       </a>
 
       <a class="demo-role grower" href={`${base}winzer/`}>
@@ -115,7 +115,7 @@ const scenarios = scenarioCandidates.map(item => {
           <span>Keine internen Kommissionsdaten sichtbar</span>
           <span>Nur eigene Angaben und Rückmeldungen</span>
         </div>
-        <strong>Winzerportal öffnen →</strong>
+        <strong>Winzerportal öffnen</strong>
       </a>
 
       <a class="demo-role buyer" href={`${base}abnehmer/`}>
@@ -127,7 +127,7 @@ const scenarios = scenarioCandidates.map(item => {
           <span>Deckung und Lieferstatus verfolgen</span>
           <span>Keine internen Winzerdaten sichtbar</span>
         </div>
-        <strong>Abnehmerportal öffnen →</strong>
+        <strong>Abnehmerportal öffnen</strong>
       </a>
 
       <a class="demo-role driver" href={`${base}fahrer/`}>
@@ -139,7 +139,7 @@ const scenarios = scenarioCandidates.map(item => {
           <span>Liter, Kennzeichen und Abholung bestätigen</span>
           <span>Keine Einkaufs- oder Winzerkartei sichtbar</span>
         </div>
-        <strong>Transportportal öffnen →</strong>
+        <strong>Transportportal öffnen</strong>
       </a>
     </section>
 
@@ -149,13 +149,13 @@ const scenarios = scenarioCandidates.map(item => {
         <strong>Für Interessenten, Partner und Besucher</strong>
         <small>Keine internen Daten, keine Winzerakten, keine Arbeitsprozesse.</small>
       </div>
-      <a href={base}>Öffentliche Website öffnen →</a>
+      <a href={base}>Öffentliche Website öffnen</a>
     </section>
 
     <section class="demo-map">
       <p>So ist das System jetzt gedacht</p>
       <div class="map-flow">
-        <span>Öffentliche Website</span><i>→</i>
+        <span>Öffentliche Website</span>
         <span>Nadine / Roland intern</span><i>↔</i>
         <span>Zentrale Daten & Prozesse</span><i>↔</i>
         <span>Winzer</span>

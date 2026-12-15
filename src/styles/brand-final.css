@@ -565,3 +565,24 @@ body[data-wp-surface="operate"] :is(.portal2-primary,.ext-primary,.primary-actio
 body[data-wp-surface="operate"] :is(.portal2-primary,.ext-primary,.primary-action,.primary-button,.portal2-secondary,.ext-secondary,.secondary-action,.quiet-button):active:not(:disabled){transform:scale(.97)}
 @media(max-width:700px){body[data-wp-surface="operate"] :is(.portal2-main,.onboarding-main,.ext-main,.profile-edit-main){width:calc(100% - 32px)}body[data-wp-surface="operate"] :is(.portal2-header,.onboarding-header,.ext-header,.profile-edit-header){flex-wrap:wrap;gap:8px;padding-block:12px}body[data-wp-surface="operate"] .role-context{gap:8px;align-items:center}body[data-wp-surface="operate"] .role-context span{font-size:12px!important}body[data-wp-surface="operate"] .role-context a{font-size:12px!important}}
 @media(prefers-reduced-motion:reduce){body[data-wp-surface="operate"] :is(.portal2-primary,.ext-primary,.primary-action,.primary-button,.portal2-secondary,.ext-secondary,.secondary-action,.quiet-button):active{transform:none}}
+
+/* Editorial restraint in working surfaces; retain meaningful status icons and numbers. */
+body[data-wp-surface="operate"] :is(.overline,.eyebrow,.ext-eyebrow,.portal2-eyebrow,.card-label,.role-kicker){letter-spacing:0!important;text-transform:none!important}
+body[data-wp-surface="operate"] :is(.overline,.eyebrow,.ext-eyebrow,.portal2-eyebrow)::before{display:none!important}
+body[data-wp-surface="operate"] .side-nav a{grid-template-columns:1fr}
+body[data-wp-surface="operate"] .side-nav .nav-icon{display:none}
+body[data-wp-surface="operate"] .flow-strip{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+body[data-wp-surface="operate"] .engine-steps article{grid-template-columns:1fr;gap:8px}
+body[data-wp-surface="operate"] .allocation-grower-link{color:inherit;text-decoration:underline;text-underline-offset:3px}
+body[data-wp-surface="operate"] .allocation-grower-link:focus-visible{outline:2px solid #0B3149}
+body[data-wp-surface="operate"] :is(.profile-completeness>span,.profile-completeness small,.ext-identity>span,.profile-command span,.profile-command small,.mobile-command-top .overline){color:#fff!important;opacity:1!important;font-size:13px!important}
+body[data-wp-surface="operate"] :is(.demo-role .role-kicker,.engine-steps article>span,.card-label,.profile-title .overline,.profile-meta span,.profile-state,.profile-actions .quiet-button,.attention-item small,.attention-item em,.empty-state p,.master-data span,.data-reuse p){color:#0B3149!important;opacity:1!important;font-size:13px!important}
+body[data-wp-surface="operate"] .profile-app{--profile-cream:#DDE4E8;--profile-paper:#fff;--profile-ink:#0B3149;--profile-muted:#0B3149;--profile-green:#0B3149;--profile-sand:#8A97A1}
+body[data-wp-surface="operate"] :is(.profile-state,.profile-actions .quiet-button){background:#fff!important}
+body[data-wp-surface="operate"] .profile-header{background:#fff;backdrop-filter:none}
+body[data-wp-surface="operate"] :is(.profile-command,.mobile-command,.profile-completeness){background:#0B3149!important;color:#fff!important}
+body[data-wp-surface="operate"] .command-primary .overline{color:#fff!important}
+body[data-wp-surface="operate"] .demo-role .role-kicker{background:transparent!important}
+body[data-wp-surface="operate"] :is(.data-reuse,.empty-state){background:#fff!important}
+body[data-wp-surface="operate"] .allocation-data-row{cursor:default}
+@media(max-width:700px){body[data-wp-surface="operate"] .flow-strip{grid-template-columns:1fr 1fr}}
