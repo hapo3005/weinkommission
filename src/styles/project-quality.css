@@ -56,3 +56,13 @@ body[data-wp-surface="public"] .wp-process summary{grid-template-columns:minmax(
 body[data-wp-surface="public"] .wp-process details p{padding-left:0}
 body[data-wp-surface="public"] .pitch-team article{border-top:1px solid #8A97A1;padding-top:20px}
 @media(max-width:760px){body[data-wp-surface="public"] .re-hero-inner{grid-template-columns:1fr;min-height:0;gap:22px}body[data-wp-surface="public"] .re-facts{display:grid;grid-template-columns:1fr 1fr;border-left:0;border-top:1px solid #dde4e8a8;padding:12px 0 0}body[data-wp-surface="public"] .re-facts-label{grid-column:1/-1}body[data-wp-surface="public"] .re-hero h1{font-size:clamp(43px,11vw,65px)}body[data-wp-surface="public"] .re-entry .re-cards{gap:24px}body[data-wp-surface="public"] .re-entry .re-card-copy{padding:16px 0 20px}}
+
+/* Editorial home: clear photograph to the right, no redundant hero panel. */
+body[data-wp-surface="public"] .re-hero-inner{grid-template-columns:minmax(0,1fr)}
+body[data-wp-surface="public"] .re-hero-copy{max-width:720px}
+body[data-wp-surface="public"] .re-hero-tint{background:linear-gradient(90deg,#0b3149 0%,#0b3149f5 24%,#0b3149b8 45%,#0b31492b 76%,transparent 100%)}
+body[data-wp-surface="public"] .wp-downloads a{padding-right:0}
+body[data-wp-surface="public"] .wp-downloads a strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+body[data-wp-surface="public"] .wp-downloads a:hover strong{text-decoration-thickness:2px}
+body[data-wp-surface="public"] .re-public-section>p>a{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){body[data-wp-surface="public"] .re-hero-tint{background:linear-gradient(90deg,#0b3149ed,#0b3149ab),linear-gradient(0deg,#0b3149d9,transparent)}}

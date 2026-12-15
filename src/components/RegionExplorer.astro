@@ -3,7 +3,7 @@ import {regions,regionSource} from '../data/public-regions';
 ---
 <div class="wp-region" data-region-explorer>
  <div class="wp-region-map" aria-label="Schematische Orientierung der sechs Weinbaubereiche, nicht maßstabsgetreu">
-  <span class="wp-overline">MOSEL / HERKUNFT</span>
+  
   <div class="wp-region-axis"><span>FRANKREICH</span><span>KOBLENZ / RHEIN</span></div>
   <div class="wp-main-river">
    {['moseltor','obermosel','bernkastel','cochem'].map(id=>{const r=regions.find(x=>x.id===id)!;return <button type="button" class="wp-region-point" data-region={id} aria-pressed={id==='bernkastel'?'true':'false'}>{r.name}</button>})}

@@ -95,16 +95,14 @@ const credits = [
           <p>Wir verbinden Weinpartien und konkrete Bedarfe. Persönlich, diskret und mit Blick auf Qualität, Herkunft und Menge.</p>
           <div class="re-actions"><a class="re-button re-button-primary" href={base+"erzeuger/"}>Wein anbieten </a><a class="re-button re-button-outline" href={base+"weinbeschaffung/"}>Wein beschaffen </a></div>
         </div>
-        <aside class="re-facts" aria-label="Unser Profil"><p class="re-facts-label">Unser Geschäft</p>
-          {facts.map(f=><div class="re-fact"><div><strong>{f.title}</strong><span>{f.text}</span></div></div>)}
-        </aside>
+        
       </div>
     </section>
     <section class="re-values" aria-label="Unsere Arbeitsweise">
       {values.map(v=><div class="re-value"><div><strong>{v.title}</strong><span>{v.text}</span></div></div>)}
     </section>
     <section class="re-entry" aria-labelledby="entry-heading"><div class="re-section-head"><div><h2 id="entry-heading">Weinvermittlung für beide Marktseiten</h2></div><p>Vom einzelnen Weinangebot bis zum konkreten Beschaffungsbedarf. Wählen Sie Ihren Einstieg.</p></div><div class="re-cards">
-      {sections.map((s,i)=><a class="re-card" href={base+s.url}>{localMedia(s.asset) && <img src={localMedia(s.asset)} alt="" width="640" height="400" loading="lazy" decoding="async" style={'object-position:'+s.position}/>}<div class="re-card-shade" aria-hidden="true"></div><div class="re-card-copy"><span>{s.label}</span><h2>{s.heading}</h2><p>{s.text}</p></div></a>)}
+      {sections.map((s,i)=><a class="re-card" href={base+s.url}>{localMedia(s.asset) && <img src={localMedia(s.asset)} alt="" width="640" height="400" loading="lazy" decoding="async" style={'object-position:'+s.position}/>}<div class="re-card-copy"><span>{s.label}</span><h2>{s.heading}</h2><p>{s.text}</p></div></a>)}
     </div></section>
     <div class="re-content"><PitchProfile />
       <section id="erzeuger" class="re-info re-trade-info"><div><h2>Wein anbieten</h2><p>Von der ersten Einordnung bis zur Abstimmung mit einem passenden Abnehmer: Entscheidend sind die Eigenschaften Ihrer Partie und ein klar umrissenes Vermarktungsziel.</p><div class="re-detail-grid"><div><strong>Partie erfassen</strong><p>Rebsorte, Jahrgang, Herkunft, Qualität und verfügbare Menge.</p></div><div><strong>Markt abgleichen</strong><p>Passende Bedarfe, Rahmenbedingungen und Abstimmung von Proben.</p></div><div><strong>Vermittlung</strong><p>Die nächsten Schritte zwischen den Geschäftspartnern klären.</p></div></div><a class="re-link" href={base+"erzeuger/"}>Leistungen für Erzeuger im Detail</a><br/><a class="re-link" href="#kontakt" data-intent="anbieten">Wein anbieten </a></div></section>
