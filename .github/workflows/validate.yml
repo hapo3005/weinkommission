@@ -1,4 +1,4 @@
-name: Validate Astro
+name: Validate Astro and browser quality
 
 on:
   push:
@@ -13,6 +13,7 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -22,5 +23,17 @@ jobs:
           node-version: 22
       - name: Install
         run: npm install --no-audit --no-fund
-      - name: Audit and build
+      - name: Build and source checks
         run: npm run build
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Browser quality gate
+        run: npm run qa:browser
+      - name: Save QA screenshots and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-qa-${{ github.run_id }}
+          path: qa-results/
+          if-no-files-found: warn
+          retention-days: 14

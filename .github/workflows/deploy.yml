@@ -17,15 +17,34 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
-      - name: Install, build and upload site
-        uses: withastro/action@v3
+      - name: Set up Node
+        uses: actions/setup-node@v4
         with:
-          package-manager: npm@latest
           node-version: 22
+      - name: Install
+        run: npm install --no-audit --no-fund
+      - name: Build and source checks
+        run: npm run build
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Browser quality gate
+        run: npm run qa:browser
+      - name: Save QA screenshots and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-qa-${{ github.run_id }}
+          path: qa-results/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Upload checked site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
 
   deploy:
     needs: build

@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Taste",
+    "repo": "Leonxlnx/taste-skill",
+    "ref": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+    "path": "skills/taste-skill/SKILL.md"
+  },
+  {
+    "name": "Impeccable",
+    "repo": "pbakaus/impeccable",
+    "ref": "0e59f0d53ab23f4ae26b6ff80d42c0ca6ec5efca",
+    "path": "plugin/skills/impeccable/SKILL.md"
+  },
+  {
+    "name": "Emil Kowalski",
+    "repo": "emilkowalski/skills",
+    "ref": "8660acef2380863cd8a6f40febd208e4f396d0d2",
+    "path": "skills/emil-design-eng/SKILL.md"
+  }
+]

@@ -1,0 +1,34 @@
+# Design- und Qualitätsstandard
+
+## Rollen und Aufgaben
+| Standard | Anwendung |
+|---|---|
+| Taste | Art Direction, authentische Bildregie, eigenständige Komposition, typografisches System, klare Hauptaktion, reduzierte Copy |
+| Impeccable | Persuade/Operate/Read, Hierarchie, Kontrast, Layout, responsive Gestaltung, alle Zustände, Tastaturbedienung und echte Abnahme |
+| Emil Kowalski | Animation nur mit Zweck; direktes Feedback, kurze unterbrechbare Übergänge, konkrete CSS-Eigenschaften, keine Animation häufiger Tastaturaktionen, prefers-reduced-motion |
+| Browser-Gate | Automatisierte Prüfung der gebauten Website, Screenshots, Layout/Overflow, JavaScript-Fehler, lokale Ressourcen, interne Routen, axe-core, wichtige Nutzerabläufe |
+
+Die Originalquellen sind mit Revision in design-skill-sources.json dokumentiert. Sie können mit npm run skills:fetch in einen lokalen ignorierten Ordner geladen werden. Die Beschaffung ist ausdrücklich nicht dasselbe wie die Installation als ChatGPT- oder Codex-Skill. Der Fetch lädt Referenzen und Skripte, führt keine fremden Skripte aus. Vor deren Ausführung Herkunft und Inhalte prüfen. Die eigenen Projekt-Gates laufen unabhängig von den externen Skill-CLIs.
+
+## Nicht verhandelbar
+- Verbindliche Palette in brand-colors.md, keine Änderungen ohne Freigabe.
+- Hauptaufgabe unmittelbar erkennbar, wenige gleichzeitige Aktionen, optionale Angaben erst auf Wunsch.
+- Public: hochwertige regionale Fotografie, keine Fotos als leere Platzhalter, klare Bildrechte. Operate: vertraute Controls, stabile Positionen, keine Showeffekte. Read: Quellen und Aktualität.
+- Kontrast mindestens WCAG AA, sichtbarer Fokus, semantische Struktur, korrekt beschriftete Eingaben, keine horizontalen Überläufe auf Seitenebene. Touchziele bevorzugt 44–48px.
+- Testdaten bleiben eindeutig markiert; keine tatsächlichen Verträge, personenbezogenen Daten oder Authentifizierungsversprechen im öffentlichen Prototyp.
+- Motion: Druckfeedback 100–160ms, Hover meist 150–200ms, UI-Übergänge meist unter 300ms, custom ease-out, reduced-motion respektieren. Häufige Aktionen möglichst sofort.
+- 1440, 1024, 768, 390 CSS-Pixel: Screenshot und technische Prüfung. Bei kritischen/ernsten axe-Befunden, defekten Hauptpfaden, JS-Fehlern, fehlerhaften lokalen Assets und horizontalem Seitenüberlauf kein Deployment. Das Gate bewertet keine ästhetische Exzellenz automatisch.
+- Screenshots und JSON-Bericht als Actions-Artefakt aufbewahren. Visuelle Abnahme, reale mobile Geräte, manuelle Barrierefreiheit, Cross-Browser und Sicherheitsprüfung bleiben eigenständige Schritte.
+
+## Workflow
+Brief → vorhandene Referenzen und Stilregeln lesen → Designentscheidung → Umsetzung im vorhandenen Astro-System → Build → Browser-Gate → visuelle Beurteilung anhand der Screenshots → Korrekturen → Freigabe.
+Für die Präsentationsdemo automatisches technisches Gate vor dem Deployment; manuelle finale Freigabe vor Produktivbetrieb. Keine Indexfreigabe bis alle Demo-Inhalte geprüft sind.
+
+## Lokale Befehle
+npm install
+npx playwright install chromium
+npm run skills:fetch
+npm run build
+npm run qa:browser
+
+Browser-Gate startet einen lokalen HTTP-Server für dist und beendet ihn anschließend. Keine echten Geschäftsdaten oder externe Nachrichten. Ergebnisse unter qa-results/. Bei einem Fehler in GitHub Actions bleibt die letzte erfolgreich veröffentlichte Version bestehen. 
