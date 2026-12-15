@@ -38,3 +38,10 @@ Reference principles, not copied layouts or a claimed measured competitor rankin
 - Media pipeline retries original image if a thumbnail is unavailable, with size and JPEG validation.
 - Existing inquiry drafts remain local; no claim of authenticated access or real submission.
 - No visual browser acceptance or Lighthouse data. No claim that these changes equal or surpass the referenced sites.
+
+## Erweiterung: funktionsfähige öffentliche Module
+- Region explorer: sechs offizielle Weinbaubereiche, schematisch statt erfundener exakter Karte. Quelle Weinland Mosel.
+- Rechner: frei eingestellte Mengen, €/l oder €/hl, optionale Provision, Transportkosten, Tankkapazität. Keine Firmenkondition. Rechentests im Build.
+- Marktarchiv mit einer eigenen datierten Einordnung und klar gekennzeichneten externen Quellen. Keine fingierten historischen Berichte.
+- Servicecenter mit tatsächlichen Downloads, Glossar-Suche, Quellen. Interaktiver typischer Vermittlungsablauf auf Startseite und Werkzeugseite.
+- Noch blockiert: freigegebene Firmenzahlen, Personenbilder, Kundenreferenzen, Chronik, echte Angebotsdaten, Backend und Authentifizierung. Keine neue visuelle Abnahme; noindex bleibt aktiv.

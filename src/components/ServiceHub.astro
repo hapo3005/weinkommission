@@ -1,0 +1,5 @@
+---
+const base=import.meta.env.BASE_URL.replace(/\/?$/,'/');
+const cards=[{"slug":"herkunft","label":"Herkunft","title":"Sechs Bereiche. Eine Mosel.","desc":"Die weinbauliche Geografie interaktiv entdecken."},{"slug":"handel","label":"Handelswerkzeuge","title":"Mit eigenen Zahlen rechnen.","desc":"Mengen, Preise, Kosten und Tankkapazitäten kalkulieren."},{"slug":"service","label":"Servicecenter","title":"Gut vorbereitet ins Gespräch.","desc":"Checklisten, Vorlagen und Fachbegriffe für beide Marktseiten."}];
+---
+<section class="wp-hub" aria-labelledby="hub-title"><div class="wp-hub-intro"><span class="wp-overline">WISSEN / WERKZEUGE / HERKUNFT</span><h2 id="hub-title">Mehr als Vermittlung.</h2><p>Orientierung und praktische Werkzeuge für professionelle Marktteilnehmer.</p></div><div class="wp-hub-links">{cards.map((c,i)=><a href={base+c.slug+'/'}><span class="wp-overline">0{i+1} / {c.label}</span><strong>{c.title}</strong><p>{c.desc}</p><span class="wp-arrow" aria-hidden="true">↗</span></a>)}</div></section>

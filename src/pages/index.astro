@@ -7,6 +7,9 @@ import InquiryDraft from '../components/InquiryDraft.astro';
 import { market } from '../data/public-market';
 import MarketFigure from '../components/MarketFigure.astro';
 import '../styles/editorial.css';
+import '../styles/public-modules.css';
+import ServiceHub from '../components/ServiceHub.astro';
+import TradeProcess from '../components/TradeProcess.astro';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const localMedia = (name: string) => existsSync('public/media/'+name) ? base+'media/'+name : undefined;
 const heroFile = 'Piesport2.jpg';
@@ -62,19 +65,19 @@ const credits = [
         <a href={base+"erzeuger/"}>Erzeuger</a>
         <a href={base+"weinbeschaffung/"}>Abnehmer</a>
         <a href={base+"markt/"}>Markt &amp; Wissen</a>
-        <a href={base+"unternehmen/"}>Unternehmen</a>
+        <a href={base+"unternehmen/"}>Unternehmen</a><details class="wp-more"><summary>Service</summary><div><a href={base+"herkunft/"}>Herkunft &amp; Mosel</a><a href={base+"handel/"}>Handelswerkzeuge</a><a href={base+"service/"}>Servicecenter</a><a href={base+"marktarchiv/"}>Marktarchiv</a></div></details>
       </nav>
       <div class="re-tools">
         <details class="re-search">
           <summary aria-label="Seitensuche"><svg viewBox="0 0 24 24" set:html={icons.search} aria-hidden="true"/></summary>
           <div class="re-search-panel"><label for="re-query">Seitenbereich finden</label><input id="re-query" type="search" placeholder="z. B. Erzeuger" autocomplete="off"/><ul id="re-search-results">
-            <li><a href={base+"erzeuger/"}>Erzeuger · Wein anbieten</a></li><li><a href={base+"weinbeschaffung/"}>Abnehmer · Wein suchen</a></li><li><a href={base+"markt/"}>Markt &amp; Wissen</a></li><li><a href={base+"unternehmen/"}>Unternehmen · Mosel</a></li><li><a href="#kontakt">Kontakt</a></li><li><a href="#partner">Partnerzugang</a></li>
+            <li><a href={base+"erzeuger/"}>Erzeuger · Wein anbieten</a></li><li><a href={base+"weinbeschaffung/"}>Abnehmer · Wein suchen</a></li><li><a href={base+"markt/"}>Markt &amp; Wissen</a></li><li><a href={base+"unternehmen/"}>Unternehmen · Mosel</a></li><li><a href={base+"herkunft/"}>Herkunft · Mosel</a></li><li><a href={base+"handel/"}>Handelsrechner · Kalkulation</a></li><li><a href={base+"service/"}>Servicecenter · Downloads</a></li><li><a href={base+"marktarchiv/"}>Marktarchiv · Berichte</a></li><li><a href="#kontakt">Kontakt</a></li><li><a href="#partner">Partnerzugang</a></li>
           </ul><p id="re-no-results" hidden>Kein passender Seitenbereich.</p></div>
         </details>
         <a class="re-language" href={base+"en/"} aria-label="English version" hreflang="en"><svg viewBox="0 0 24 24" set:html={icons.globe} aria-hidden="true"/> DE / EN</a>
         <a class="re-partner" href="#partner" title="Partnerbereich in Entwicklung"><svg viewBox="0 0 24 24" set:html={icons.user} aria-hidden="true"/> Partnerzugang</a>
       </div>
-      <details class="re-mobile"><summary>Menü</summary><nav aria-label="Mobile Navigation"><a href={base+"erzeuger/"}>Erzeuger</a><a href={base+"weinbeschaffung/"}>Abnehmer</a><a href="#markt">Markt &amp; Wissen</a><a href={base+"unternehmen/"}>Unternehmen</a><a href="#kontakt">Kontakt</a><a href="#partner">Partnerzugang</a><a href={base+"en/"} hreflang="en">English</a></nav></details>
+      <details class="re-mobile"><summary>Menü</summary><nav aria-label="Mobile Navigation"><a href={base+"erzeuger/"}>Erzeuger</a><a href={base+"weinbeschaffung/"}>Abnehmer</a><a href="#markt">Markt &amp; Wissen</a><a href={base+"unternehmen/"}>Unternehmen</a><a href={base+"herkunft/"}>Herkunft &amp; Mosel</a><a href={base+"handel/"}>Handelswerkzeuge</a><a href={base+"service/"}>Servicecenter</a><a href={base+"marktarchiv/"}>Marktarchiv</a><a href="#kontakt">Kontakt</a><a href="#partner">Partnerzugang</a><a href={base+"en/"} hreflang="en">English</a></nav></details>
     </div>
   </header>
   <main id="main">
@@ -105,7 +108,7 @@ const credits = [
     <div class="re-content">
       <section id="erzeuger" class="re-info re-trade-info"><p class="re-eyebrow">01 / Für Erzeuger</p><div><h2>Ihre Weine. Der passende Abnehmer.</h2><p>Von der ersten Einordnung bis zur Abstimmung mit einem passenden Abnehmer: Entscheidend sind die Eigenschaften Ihrer Partie und ein klar umrissenes Vermarktungsziel.</p><div class="re-detail-grid"><div><strong>01 · Partie erfassen</strong><p>Rebsorte, Jahrgang, Herkunft, Qualität und verfügbare Menge.</p></div><div><strong>02 · Markt abgleichen</strong><p>Passende Bedarfe, Rahmenbedingungen und Abstimmung von Proben.</p></div><div><strong>03 · Vermittlung</strong><p>Die nächsten Schritte zwischen den Geschäftspartnern klären.</p></div></div><a class="re-link" href={base+"erzeuger/"}>Leistungen für Erzeuger im Detail →</a><br/><a class="re-link" href="#kontakt" data-intent="anbieten">Wein anbieten <svg viewBox="0 0 24 24" set:html={icons.arrow} aria-hidden="true"/></a></div></section>
       <section id="abnehmer" class="re-info re-trade-info"><p class="re-eyebrow">02 / Für Abnehmer</p><div><h2>Beschaffung mit Marktkenntnis.</h2><p>Ein präzises Beschaffungsprofil ist die Grundlage für einen passenden Marktpartner. Definieren Sie Qualität, Menge und Lieferfenster, bevor einzelne Partien bewertet werden.</p><div class="re-detail-grid"><div><strong>01 · Bedarf definieren</strong><p>Menge, Rebsorte, Jahrgang und Qualitätsanforderungen.</p></div><div><strong>02 · Auswahl vorbereiten</strong><p>Herkunft, Analytik und Bemusterung abstimmen.</p></div><div><strong>03 · Abwicklung klären</strong><p>Liefertermine und kaufmännische Bedingungen vereinbaren.</p></div></div><a class="re-link" href={base+"weinbeschaffung/"}>Leistungen für Abnehmer im Detail →</a><br/><a class="re-link" href="#kontakt" data-intent="suchen">Bedarf besprechen <svg viewBox="0 0 24 24" set:html={icons.arrow} aria-hidden="true"/></a></div></section>
-      <section id="markt" class="re-info re-market-editorial"><p class="re-eyebrow">03 / Markt &amp; Wissen</p><div><h2>Die Mosel im Blick.</h2><p>Die Erntemengen geben Orientierung zur Angebotsseite, ersetzen aber keine aktuelle Bewertung einzelner Weinpartien.</p><MarketFigure /><a class="re-link" href={base+"markt/"}>Zum Marktüberblick und den Quellen →</a></div></section>
+      <section class="re-info wp-process-section" id="ablauf"><p class="re-eyebrow">Vermittlung / Ablauf</p><div><h2>Von der Partie zur passenden Verbindung.</h2><TradeProcess /></div></section><ServiceHub /><section id="markt" class="re-info re-market-editorial"><p class="re-eyebrow">03 / Markt &amp; Wissen</p><div><h2>Die Mosel im Blick.</h2><p>Die Erntemengen geben Orientierung zur Angebotsseite, ersetzen aber keine aktuelle Bewertung einzelner Weinpartien.</p><MarketFigure /><a class="re-link" href={base+"markt/"}>Zum Marktüberblick und den Quellen →</a><br/><a class="re-link" href={base+"marktarchiv/"}>Berichte und Quellen im Archiv →</a></div></section>
       <section id="unternehmen" class="re-info re-company-editorial"><p class="re-eyebrow">04 / Unternehmen</p><div><h2>Persönliche Verbindungen. Professionelle Vermittlung.</h2><p>Die Weinkommission Porn verbindet Erzeuger und professionelle Abnehmer. Ihr Arbeitsraum ist die Mosel: Herkunft, Qualität und Verfügbarkeit treffen hier auf die Anforderungen des Weinhandels.</p><p>Persönliche Abstimmung und vertraulicher Umgang mit geschäftlichen Informationen stehen im Mittelpunkt.</p><div class="re-company-signature"><span>HERKUNFT</span><span class="signature-line"></span><span>MARKT</span><span class="signature-line"></span><span>VERBINDUNG</span></div><a class="re-link" href={base+"unternehmen/"}>Unternehmen und Arbeitsweise →</a></div></section>
       <section id="kontakt" class="re-info re-contact re-contact-editorial"><p class="re-eyebrow">05 / Kontakt</p><div><h2>Ein konkretes Anliegen ist der Anfang.</h2><p id="re-contact-intent">Sie möchten Wein anbieten oder suchen eine konkrete Partie?</p><InquiryDraft /><p class="re-source">Ein direkter Versand wird erst nach Bestätigung der geschäftlichen Kontaktadresse freigegeben.</p></div></section>
       <section id="partner" class="re-info re-partner-editorial"><p class="re-eyebrow">06 / Partnerzugang</p><div><h2>Digital. Persönlich. Vertraulich.</h2><p>Der Partnerbereich befindet sich in Entwicklung. Ein produktiver Zugang wird erst nach Einrichtung und Prüfung der Authentifizierung freigegeben.</p></div></section>
@@ -113,7 +116,7 @@ const credits = [
   </main>
   <footer class="re-footer">
     <div class="re-footer-brand"><strong>WEINKOMMISSION<br/>PORN</strong><span>Weinvermittlung · Mosel</span></div>
-    <nav aria-label="Seiten und Rechtliches"><a href={base+"erzeuger/"}>Erzeuger</a><a href={base+"weinbeschaffung/"}>Abnehmer</a><a href={base+"markt/"}>Markt &amp; Wissen</a><a href="#kontakt">Kontakt</a><a href={base+"en/"} hreflang="en">English</a><a href={base+'impressum/'}>Impressum</a><a href={base+'datenschutz/'}>Datenschutz</a></nav>
+    <nav aria-label="Seiten und Rechtliches"><a href={base+"erzeuger/"}>Erzeuger</a><a href={base+"weinbeschaffung/"}>Abnehmer</a><a href={base+"markt/"}>Markt &amp; Wissen</a><a href={base+"service/"}>Servicecenter</a><a href={base+"handel/"}>Handelswerkzeuge</a><a href="#kontakt">Kontakt</a><a href={base+"en/"} hreflang="en">English</a><a href={base+'impressum/'}>Impressum</a><a href={base+'datenschutz/'}>Datenschutz</a></nav>
     <details><summary>Bildnachweise</summary><ul>{credits.map(c=><li><a href={'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(c.file.replaceAll(' ','_'))}>{c.file}</a> – {c.author}, <a href={c.licenseUrl}>{c.license}</a>; Bildausschnitt und Farbüberlagerung durch CSS.</li>)}</ul></details>
   </footer>
 </BaseLayout>

@@ -1,0 +1,9 @@
+---
+import PublicLayout from '../layouts/PublicLayout.astro';
+import RegionExplorer from '../components/RegionExplorer.astro';
+import {regions,regionSource} from '../data/public-regions';
+---
+<PublicLayout slug="herkunft" title="Herkunft & Mosel" description="Die sechs Weinbaubereiche des Anbaugebiets Mosel interaktiv entdecken." eyebrow="Herkunft / Mosel" heading="Ein Fluss. Sechs Weinbaubereiche." lead="Herkunft ist ein wichtiger Bestandteil der Beschreibung einer Weinpartie. Die Mosel umfasst sechs weinrechtliche Bereiche, einschließlich Saar und Ruwer.">
+<section class="re-public-section wp-wide"><h2>Die Region erkunden</h2><RegionExplorer /></section>
+<section class="re-public-section"><h2>Alle sechs Bereiche im Überblick</h2><div class="wp-index">{regions.map(r=><article><span class="wp-overline">{r.area}</span><h3>{r.name}</h3><p>{r.description}</p></article>)}</div><p class="wp-muted">Quelle: <a href={regionSource}>Weinland Mosel</a>. Die Übersicht stellt keine eigenen Liefergebiete oder Geschäftskontakte dar.</p></section>
+</PublicLayout>

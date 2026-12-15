@@ -1,0 +1,31 @@
+<section class="wp-calculator" data-trade-calc aria-labelledby="calc-title">
+ <div class="wp-calc-input"><span class="wp-overline">HANDELSWERKZEUG / 01</span><h2 id="calc-title">Weinpartie kalkulieren</h2><p>Rechnen Sie mit Ihren eigenen Annahmen. Alle Felder sind frei einstellbar; die Startwerte sind reine Rechenbeispiele.</p>
+ <div class="wp-input-grid">
+  <label>Menge (Liter)<input data-field="liters" type="number" min="1" max="1000000000" value="25000" step="1" required/></label>
+  <label>Preis (€)<input data-field="price" type="number" min="0" max="1000000" value="0.8" step="0.01" required/></label>
+  <label>Preiseinheit<select data-field="unit"><option value="l">€/Liter</option><option value="hl">€/Hektoliter</option></select></label>
+  <label>Provision (%) – optional<input data-field="fee" type="number" min="0" max="100" step="0.01" value="0" required/></label>
+  <label>Transportkosten gesamt (€)<input data-field="freight" type="number" min="0" max="1000000000" step="0.01" value="0" required/></label>
+  <label>Tankkapazität (Liter)<input data-field="capacity" type="number" min="1" max="1000000000" step="1" value="25000" required/></label>
+ </div>
+ <button type="button" class="wp-action" data-calc-reset>Beispiel zurücksetzen</button><p class="wp-muted">Netto-Modell ohne Steuern, Rabatte oder weitere Kosten. Provision ist eine frei wählbare Rechengröße, keine veröffentlichte Kondition. Tankfahrten sind theoretische Mindestanzahl.</p></div>
+ <div class="wp-calc-output"><span class="wp-overline">IHRE KALKULATION</span><div class="wp-calc-total"><span>Modell-Gesamtkosten</span><strong data-out="total">20.000,00 €</strong></div><dl><div><dt>Warenwert</dt><dd data-out="goods">20.000,00 €</dd></div><div><dt>Modell-Provision</dt><dd data-out="commission">0,00 €</dd></div><div><dt>Gesamt je Liter</dt><dd data-out="totalPerLiter">0,8000 €</dd></div><div><dt>Volumen in hl</dt><dd data-out="hectoliters">250</dd></div><div><dt>Tankfahrten (mind.)</dt><dd data-out="trips">1</dd></div></dl><p role="status" data-calc-status>Beispielrechnung · keine Preiszusage</p><noscript>Für die Berechnung ist JavaScript erforderlich. Angezeigt wird das Startbeispiel.</noscript></div>
+</section>
+<script>
+ import {calculateTrade} from '../lib/public-trade.mjs';
+ const eur=new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}),unitEur=new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',minimumFractionDigits:4,maximumFractionDigits:4}),num=new Intl.NumberFormat('de-DE',{maximumFractionDigits:2});
+ document.querySelectorAll<HTMLElement>('[data-trade-calc]').forEach(root=>{
+ const fields=Array.from(root.querySelectorAll<HTMLInputElement|HTMLSelectElement>('[data-field]'));
+ const out=root.querySelector<HTMLElement>('[data-calc-status]');
+ const update=()=>{try{
+ if(fields.some(f=>!f.checkValidity()))throw Error();
+ const v=Object.fromEntries(fields.map(f=>[f.dataset.field,f instanceof HTMLSelectElement?f.value:Number(f.value)]));
+ const result=calculateTrade(v as Parameters<typeof calculateTrade>[0]);
+ for(const el of root.querySelectorAll<HTMLElement>('[data-out]')){const k=el.dataset.out as keyof typeof result;el.textContent=k==='totalPerLiter'?unitEur.format(result[k]):k==='hectoliters'||k==='trips'?num.format(result[k]):eur.format(result[k]);}
+ if(out)out.textContent='Aktualisierte Modellrechnung · keine Preiszusage';
+ }catch{root.querySelectorAll('[data-out]').forEach(el=>el.textContent='—');if(out)out.textContent='Bitte alle Eingaben prüfen.';}};
+ fields.forEach(f=>f.addEventListener('input',update));
+ root.querySelector('[data-calc-reset]')?.addEventListener('click',()=>{const defaults:Record<string,string>={liters:'25000',price:'0.8',unit:'l',fee:'0',freight:'0',capacity:'25000'};fields.forEach(f=>f.value=defaults[f.dataset.field||'']);update();});
+ update();
+ });
+</script>

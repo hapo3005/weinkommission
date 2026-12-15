@@ -1,0 +1,12 @@
+---
+const steps=[
+{title:'Angebot oder Bedarf beschreiben',body:'Erzeuger erfassen ihre Partie; Abnehmer formulieren das Anforderungsprofil. Menge, Herkunft, Weintyp und Zeitfenster bilden die Grundlage.'},
+{title:'Rahmenbedingungen abgleichen',body:'Geeignete Partien und Anforderungen werden auf ihre grundsätzliche Übereinstimmung geprüft.'},
+{title:'Qualität und Konditionen abstimmen',body:'Bei Bedarf können Proben und Analytik einbezogen werden. Preis, Liefermodalitäten und kaufmännische Bedingungen werden individuell vereinbart.'},
+{title:'Vereinbarung und Abwicklung',body:'Die beteiligten Geschäftspartner klären verbindliche Vereinbarungen und den weiteren Ablauf.'}
+];
+---
+<div class="wp-process">
+ {steps.map((s,i)=><details open={i===0}><summary><span class="wp-step-index">0{i+1}</span><span>{s.title}</span><span class="wp-plus" aria-hidden="true">+</span></summary><p>{s.body}</p></details>)}
+ <p class="wp-muted">Orientierung zum typischen Vermittlungsablauf; keine Zusage einzelner Leistungen oder Fristen.</p>
+</div>

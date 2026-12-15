@@ -1,0 +1,28 @@
+---
+import {regions,regionSource} from '../data/public-regions';
+---
+<div class="wp-region" data-region-explorer>
+ <div class="wp-region-map" aria-label="Schematische Orientierung der sechs Weinbaubereiche, nicht maßstabsgetreu">
+  <span class="wp-overline">MOSEL / HERKUNFT</span>
+  <div class="wp-region-axis"><span>FRANKREICH</span><span>KOBLENZ / RHEIN</span></div>
+  <div class="wp-main-river">
+   {['moseltor','obermosel','bernkastel','cochem'].map(id=>{const r=regions.find(x=>x.id===id)!;return <button type="button" class="wp-region-point" data-region={id} aria-pressed={id==='bernkastel'?'true':'false'}>{r.name}</button>})}
+  </div>
+  <div class="wp-tributaries"><button type="button" data-region="saar" aria-pressed="false">Saar</button><button type="button" data-region="ruwer" aria-pressed="false">Ruwer</button></div>
+  <p class="wp-muted">Schematische Darstellung · keine Geschäftspartnerkarte</p>
+ </div>
+ <div class="wp-region-copy" aria-live="polite">
+  {regions.map(r=><article data-region-panel={r.id} hidden={r.id!=='bernkastel'}><span class="wp-overline">{r.area}</span><h3>{r.name}</h3><p>{r.description}</p></article>)}
+  <p class="wp-muted">Quelle: <a href={regionSource}>Weinland Mosel – die sechs Weinbaubereiche</a></p>
+  <noscript><p>Die Auswahl benötigt JavaScript. Alle sechs Bereiche sind in der verlinkten Quelle beschrieben.</p></noscript>
+ </div>
+</div>
+<script>
+ document.querySelectorAll<HTMLElement>('[data-region-explorer]').forEach(root=>{
+ const buttons=root.querySelectorAll<HTMLButtonElement>('[data-region]');
+ buttons.forEach(button=>button.addEventListener('click',()=>{
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  root.querySelectorAll<HTMLElement>('[data-region-panel]').forEach(p=>p.hidden=p.dataset.regionPanel!==button.dataset.region);
+ }));
+ });
+</script>
