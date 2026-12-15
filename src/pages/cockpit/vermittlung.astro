@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RoleContextBar from '../../components/RoleContextBar.astro';
+import '../../styles/portfolio-planning.css';
+const base=import.meta.env.BASE_URL.replace(/\/?$/,'/');
+---
+<BaseLayout title="Vermittlungsplanung · Weinkommission Porn" description="Mehrere Weinbedarfe über einen gemeinsamen Partienbestand planen. Ausschließlich fiktive Demo." canonicalPath="/weinkommission/cockpit/vermittlung/">
+<RoleContextBar role="internal" />
+<div class="vp-shell">
+<header class="vp-header"><a href={base+'cockpit/'} class="vp-brand"><img src={base+'brand-p-reference.png'} alt="" width="42" height="42"/><span>Weinkommission Porn</span></a><nav aria-label="Arbeitsbereiche"><a href={base+'cockpit/'}>Cockpit</a><a href={base+'cockpit/winzer/'}>Winzerkartei</a><a href={base+'cockpit/grossbedarf/'}>Einzelbedarf</a></nav></header>
+<main id="main" class="vp-main" data-vp>
+ <header class="vp-intro"><h1>Vermittlungsplanung</h1><p>Mehrere Bedarfe aus einem gemeinsamen Partienbestand decken. Die Reihenfolge bestimmt, welchem Bedarf verfügbare Mengen zuerst vorgeschlagen werden.</p><p class="vp-note">Interne Simulation. Keine verbindliche Reservierung, kein Vertragsabschluss. Nur Testdaten verwenden.</p></header>
+ <div class="vp-summary" aria-label="Gesamtübersicht"><div><span>Gesamtbedarf</span><strong data-vp-demand>–</strong></div><div><span>Vorgeschlagen</span><strong data-vp-planned>–</strong></div><div><span>Noch ungedeckt</span><strong data-vp-open>–</strong></div></div>
+ <div class="vp-layout">
+  <section class="vp-priority" aria-labelledby="vp-priority-heading"><h2 id="vp-priority-heading">Bedarfsreihenfolge</h2><p>Wählen Sie einen Bedarf aus. Bei Bedarf können Sie ihn in der Planung vorziehen.</p><div data-vp-needs></div><button type="button" class="vp-secondary" data-vp-prioritize>Ausgewählten Bedarf zuerst planen</button><button type="button" class="vp-secondary" data-vp-reset>Ursprüngliche Reihenfolge</button></section>
+  <section class="vp-detail" aria-labelledby="vp-detail-heading"><h2 id="vp-detail-heading" data-vp-title>Planung wird geladen</h2><p data-vp-spec></p><div class="vp-balance"><div><span>Vorgeschlagene Menge</span><strong data-vp-allocated>–</strong></div><div><span>Offene Menge</span><strong data-vp-remaining>–</strong></div></div><p data-vp-coverage></p><progress data-vp-progress max="100" value="0" aria-label="Rechnerische Bedarfsdeckung"></progress><p class="vp-note">Die Vorschläge berücksichtigen die hinterlegten Grundkriterien und Bestätigungszustände. Analytik, Preis, Liefertermin und fachliche Freigabe müssen individuell geprüft werden.</p>
+  <h3>Vorgeschlagene Partien</h3><div class="vp-table" tabindex="0" role="region" aria-label="Vorgeschlagene Partien, horizontal scrollbar"><table><thead><tr><th>Betrieb / Partie</th><th>Menge</th><th>Verladung</th></tr></thead><tbody data-vp-rows></tbody></table></div>
+  <details class="vp-followup"><summary data-vp-pending-heading>Offene Rückmeldungen</summary><div data-vp-pending></div></details><details class="vp-followup"><summary data-vp-rejected-heading>Nicht berücksichtigt</summary><div data-vp-rejected></div></details>
+  </section>
+ </div>
+ <section class="vp-export"><div><h2>Vermittlung vorbereiten</h2><p>Exportieren Sie den gesamten Vorschlag mit Partien, Mengen und offenen Freigaben als CSV. Die bestehende Einzelbedarfsansicht rechnet separat; sie übernimmt diese Portfolio-Vorschläge noch nicht.</p></div><button type="button" class="vp-primary" data-vp-export>Plan als CSV herunterladen</button></section>
+ <p data-vp-status role="status" class="vp-status"></p><noscript>Für die Planung ist JavaScript erforderlich.</noscript>
+</main></div>
+</BaseLayout>
+<script>
+import {demoRequirement,demoProcurementRows,demoGrowers} from '../../data/procurement-demo.js';
+import {buildDemoWorkingRows,getBuyerRequests,buyerRequestToRequirement} from '../../lib/demoSession.js';
+import {planPortfolio,portfolioCsv} from '../../lib/portfolio-planning.mjs';
+const root=document.querySelector<HTMLElement>('[data-vp]')!;
+const q=<T extends HTMLElement=HTMLElement>(s:string)=>root.querySelector<T>(s)!;
+const set=(s:string,t:string)=>{q(s).textContent=t;};
+const liters=(n:number)=>new Intl.NumberFormat('de-DE').format(n)+' l';
+const initial=[{...demoRequirement,buyer:'Modellkellerei A'},{...demoRequirement,id:'PORTFOLIO-B',buyer:'Modellkellerei B',targetVolume:900000}];
+const requests=getBuyerRequests().filter(r=>r.status==='accepted').map(r=>buyerRequestToRequirement(r,demoRequirement));
+const original=[...initial,...requests].filter((r,i,a)=>a.findIndex(x=>x.id===r.id)===i);
+let order=[...original],active=order[0].id;
+const el=(tag:string,t:string)=>{const a=document.createElement(tag);a.textContent=t;return a;};
+let plan;
+function render(message=''){
+ try{
+ plan=planPortfolio(order,buildDemoWorkingRows(demoProcurementRows,demoGrowers));
+ set('[data-vp-demand]',liters(plan.totalDemand));set('[data-vp-planned]',liters(plan.totalPlanned));set('[data-vp-open]',liters(plan.totalDemand-plan.totalPlanned));
+ const list=q('[data-vp-needs]');list.replaceChildren();
+ for(const p of plan.plans){const b=document.createElement('button');b.type='button';b.className='vp-need';b.dataset.vpNeed=p.requirement.id;b.setAttribute('aria-pressed',String(p.requirement.id===active));b.append(el('strong',p.requirement.buyer),el('span',p.requirement.grape+' · '+liters(p.requirement.targetVolume)),el('small',liters(p.allocated)+' vorgeschlagen'));b.addEventListener('click',()=>{active=p.requirement.id;render();q<HTMLButtonElement>('[data-vp-need="'+CSS.escape(active)+'"]').focus();});list.append(b);}
+ const p=plan.plans.find(x=>x.requirement.id===active)!;const r=p.requirement;
+ set('[data-vp-title]',r.buyer);set('[data-vp-spec]',r.id+' · '+r.grape+' '+r.vintage+' · '+r.origin+' · '+r.deliveryWindow);
+ set('[data-vp-allocated]',liters(p.allocated));set('[data-vp-remaining]',liters(p.open));const pct=Math.round(p.allocated/r.targetVolume*100);set('[data-vp-coverage]',pct+' % rechnerisch gedeckt');q<HTMLProgressElement>('[data-vp-progress]').value=pct;
+ const body=q('[data-vp-rows]');body.replaceChildren();
+ for(const a of p.allocations){const tr=document.createElement('tr');const name=document.createElement('td');name.append(el('strong',a.growerName),el('small',a.lotId));tr.append(name,el('td',liters(a.liters)),el('td',a.loading));body.append(tr);}
+ if(!p.allocations.length){const tr=document.createElement('tr'),td=el('td','Keine automatisch vorschlagbaren Partien für diesen Bedarf.');td.setAttribute('colspan','3');tr.append(td);body.append(tr);}
+ set('[data-vp-pending-heading]','Offene Rückmeldungen ('+p.pending.length+')');set('[data-vp-rejected-heading]','Nicht berücksichtigt ('+p.rejected.length+')');
+ for(const [selector,items] of [['[data-vp-pending]',p.pending],['[data-vp-rejected]',p.rejected]] as const){const box=q(selector);box.replaceChildren();if(!items.length){box.append(el('p','Keine Einträge.'));continue;}const ul=document.createElement('ul');for(const item of items)ul.append(el('li',item.lotId+' · '+item.reason));box.append(ul);}
+ q<HTMLButtonElement>('[data-vp-prioritize]').disabled=order[0].id===active;q<HTMLButtonElement>('[data-vp-export]').disabled=plan.totalPlanned===0;set('[data-vp-status]',message);
+ }catch(e){plan=undefined;set('[data-vp-status]','Planung nicht möglich: '+(e instanceof Error?e.message:'Testdaten prüfen.'));q<HTMLButtonElement>('[data-vp-export]').disabled=true;}
+}
+q('[data-vp-prioritize]').addEventListener('click',()=>{order=[...order.filter(x=>x.id===active),...order.filter(x=>x.id!==active)];render('Bedarfsreihenfolge geändert. Alle Mengen wurden neu berechnet.');q<HTMLButtonElement>('[data-vp-need="'+CSS.escape(active)+'"]').focus();});
+q('[data-vp-reset]').addEventListener('click',()=>{order=[...original];active=order[0].id;render('Ursprüngliche Reihenfolge wiederhergestellt.');});
+q('[data-vp-export]').addEventListener('click',()=>{if(!plan)return;const u=URL.createObjectURL(new Blob([portfolioCsv(plan)],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='vermittlung-plan-demo.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);set('[data-vp-status]','CSV-Export erstellt. Keine Daten wurden übertragen.');});
+render();
+</script>

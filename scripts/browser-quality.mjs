@@ -20,7 +20,7 @@ const server=createServer(async(req,res)=>{
 });
 await new Promise((ok,fail)=>{server.once('error',fail);server.listen(0,'127.0.0.1',ok);});
 const origin='http://127.0.0.1:'+server.address().port, url=route=>origin+base+route;
-const routes=['','erzeuger/','erzeuger/partie/','erzeuger/service/','weinbeschaffung/','markt/','unternehmen/','herkunft/','handel/','service/','marktarchiv/','praxis/','partner-demo/','en/','impressum/','datenschutz/','winzer/','winzer/registrieren/','winzer/profil/','abnehmer/','fahrer/','demo/','cockpit/','cockpit/grossbedarf/','cockpit/winzer/','cockpit/winzer/TEST-001/','cockpit/begleitdokument/'];
+const routes=['','erzeuger/','erzeuger/partie/','erzeuger/service/','weinbeschaffung/','markt/','unternehmen/','herkunft/','handel/','service/','marktarchiv/','praxis/','partner-demo/','en/','impressum/','datenschutz/','winzer/','winzer/registrieren/','winzer/profil/','abnehmer/','fahrer/','demo/','cockpit/','cockpit/grossbedarf/','cockpit/winzer/','cockpit/winzer/TEST-001/','cockpit/begleitdokument/','cockpit/vermittlung/'];
 const widths=[1440,1024,768,390], report={checks:[],failures:[],notes:[]};
 let browser;
 function fail(scope,message){report.failures.push({scope,message:String(message)});console.error(scope+': '+message);}
@@ -128,6 +128,17 @@ try{
    for(const c of await page.locator('[data-match-volume]').all())await c.check();
    await page.locator('[data-pitch-confirm]').click();
    assert.match(await page.locator('[data-pitch-confirmation]').innerText(),/Demo-Vorgang abgeschlossen/);
+  });
+  await check('Bedarfsübergreifende Vermittlungsplanung @'+width,async()=>{
+   await page.goto(url('cockpit/vermittlung/'),{waitUntil:'networkidle'});
+   const total=await page.locator('[data-vp-planned]').innerText();
+   assert.match(total,/\d/);
+   await page.locator('[data-vp-need="PORTFOLIO-B"]').click();
+   await page.locator('[data-vp-prioritize]').click();
+   assert.equal(await page.locator('[data-vp-needs] button').first().getAttribute('data-vp-need'),'PORTFOLIO-B');
+   assert.match(await page.locator('[data-vp-status]').innerText(),/neu berechnet/);
+   const downloadPromise=page.waitForEvent('download');await page.locator('[data-vp-export]').click();const download=await downloadPromise;assert.equal(download.suggestedFilename(),'vermittlung-plan-demo.csv');
+   await page.locator('[data-vp-reset]').click();assert.notEqual(await page.locator('[data-vp-needs] button').first().getAttribute('data-vp-need'),'PORTFOLIO-B');
   });
   await check('Herkunft / Tastatur @'+width,async()=>{
    await page.goto(url('herkunft/'),{waitUntil:'networkidle'});

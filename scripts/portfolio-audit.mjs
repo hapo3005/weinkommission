@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {planPortfolio,portfolioCsv} from '../src/lib/portfolio-planning.mjs';
+const req={id:'A',targetVolume:70,productType:'wine',grape:'Riesling',origin:'Mosel',vintage:2025};
+const lot={lotId:'L',growerId:'G',growerName:'=Test',productType:'wine',grape:'Riesling',origin:'Mosel',vintage:2025,availableVolume:100,analysisConfirmed:true,treatmentsConfirmed:true,currentVolumeConfirmed:true,businessProfile:{completeness:100,maxLoadingVolume:200}};
+const b={...req,id:'B',targetVolume:70};
+let x=planPortfolio([req,b],[lot]);
+assert.equal(x.plans[0].allocated,70);assert.equal(x.plans[1].allocated,30);assert.equal(x.totalPlanned,100);assert.equal(x.remainingStock,0);
+x=planPortfolio([b,req],[lot]);assert.equal(x.plans[0].requirement.id,'B');assert.equal(x.plans[1].open,40);
+x=planPortfolio([req],[{...lot,details:{partial:'no'}}]);assert.equal(x.totalPlanned,0);
+x=planPortfolio([req],[{...lot,analysisConfirmed:false}]);assert.equal(x.plans[0].pending.length,1);assert.equal(x.totalPlanned,0);
+assert.equal(planPortfolio([{...req,supplierGroup:'X'}],[lot]).totalPlanned,0);
+assert.throws(()=>planPortfolio([req,req],[lot]));assert.throws(()=>planPortfolio([req],[lot,lot]));assert.throws(()=>planPortfolio([{...req,targetVolume:NaN}],[lot]));
+assert.ok(portfolioCsv(planPortfolio([req],[lot])).includes("'=Test"));
+console.log('Portfolio planning: conservation, priority, eligibility, no-split, duplicate rejection and CSV safety passed.');

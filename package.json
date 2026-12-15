@@ -5,13 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "npm run demo:audit && npm run public:audit && astro build",
+    "build": "npm run demo:audit && npm run public:audit && npm run portfolio:audit && astro build",
     "preview": "astro preview",
     "demo:audit": "node scripts/demo-audit.mjs",
     "prebuild": "node scripts/prepare-public-media.mjs",
     "public:audit": "node scripts/public-audit.mjs",
     "qa:browser": "node scripts/browser-quality.mjs",
-    "skills:fetch": "node scripts/fetch-design-skills.mjs"
+    "skills:fetch": "node scripts/fetch-design-skills.mjs",
+    "portfolio:audit": "node scripts/portfolio-audit.mjs"
   },
   "dependencies": {
     "astro": "7.3.2",

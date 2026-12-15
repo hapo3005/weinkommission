@@ -39,7 +39,7 @@ const dateLabel = new Intl.DateTimeFormat('de-DE', {
       <nav class="side-nav">
         <a class="active" href={`${base}cockpit/`} aria-current="page"><span class="nav-icon">⌂</span><span>Übersicht</span></a>
         <a href={`${base}cockpit/winzer/`}><span class="nav-icon">○</span><span>Winzer</span></a>
-        <a href={`${base}cockpit/grossbedarf/`}><span class="nav-icon">◎</span><span>Großbedarf</span></a>
+        <a href={`${base}cockpit/grossbedarf/`}><span class="nav-icon">◎</span><span>Großbedarf</span></a><a href={`${base}cockpit/vermittlung/`}><span>Vermittlungsplanung</span></a>
         <a href={`${base}cockpit/grossbedarf/#transporte`}><span>Transporte</span></a>
         <a href={`${base}cockpit/begleitdokument/`}><span class="nav-icon">▤</span><span>Begleitdokumente</span></a>
       </nav>
@@ -226,7 +226,7 @@ const dateLabel = new Intl.DateTimeFormat('de-DE', {
         <div class="home-section-head compact">
           <div><p class="overline">Schnellzugriff</p><h2>Direkt in den Arbeitsbereich.</h2></div>
         </div>
-        <div class="quick-home-grid">
+        <div class="quick-home-grid"><a href={`${base}cockpit/vermittlung/`}><strong>Vermittlungsplanung</strong><small>Mehrere Bedarfe ohne doppelte Mengenzuordnung planen</small></a>
           <a href={`${base}cockpit/winzer/`}><strong>Winzerkartei</strong><small>Betriebe, Profile, Partien und Portalzugänge</small></a>
           <a href={`${base}cockpit/grossbedarf/`}><strong>Großbedarf</strong><small>Matching, Zuteilung und Ausnahmen</small></a>
           <a href={`${base}cockpit/begleitdokument/`}><strong>Begleitdokumente</strong><small>Dokumentdaten prüfen und vorbereiten</small></a>

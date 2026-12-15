@@ -12,3 +12,5 @@ Präsentationsdaten in src/data/presentation-demo.ts sind FIKTIV. Die Demo ist �
 
 - [ ] Erzeuger-Partiemeldung: Demo-LocalStorage durch authentifizierte, serverseitig validierte API ersetzen; Änderungs-/Rückzugsregeln, Dateiupload, Partnerrechte und Einwilligungen prüfen. Keine echten Daten in Demo-Formularen.
 - [ ] FAQ, Erzeugnisarten, Gebühren, Zahlungs-/Transportmodalitäten und Rückrufweg bestätigen.
+
+- [ ] Portfolio-Mengenplanung: serverseitige transaktionale Reservierungen, Nebenläufigkeit, verbindliche fachliche Freigabe, Analytik-Grenzwerte, Termin-/Preisprüfung sowie Integration in Transport, Begleitdokument und Abrechnung. Die aktuelle Demo verhindert Mehrfachzuordnung nur innerhalb eines berechneten Portfolios, nicht über getrennte Einzelbedarfsansichten hinweg.

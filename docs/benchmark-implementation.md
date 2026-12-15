@@ -59,3 +59,6 @@ Aufgabenorientierter Einstieg, vorhandene Registrierung und Winzerportal verlink
 
 ## Mosel-Editorial / Erzeuger
 Gezielter visueller Umbau nach den öffentlich zugänglichen Taste- und Impeccable-Designregeln; Details in docs/grower-design.md. Unveränderte Demo-Funktionalität, verifizierte Bildquellen, lokale Schriften. Keine visuelle Abnahme behauptet.
+
+## Bedarfsübergreifende Vermittlungsplanung
+Operative Oberfläche mit dem bestehenden lokalen Demo-Partienbestand und akzeptierten Demo-Bedarfen; zusätzliche gekennzeichnete Modellkellerei. Prioritätsabhängige Mengenplanung ohne doppelte Literzuordnung innerhalb eines Plans, Prüfung vorhandener Grundkriterien und Rückmeldungen, Verbot von Teilmengen bei entsprechender Angabe, nachvollziehbare Nichtzuordnung, CSV-Export. Keine echte Reservierung, keine fachliche Qualitätsfreigabe, kein Versand. Bestehende Einzelbedarfsansicht bleibt separat. Neue Rechen- und Browserprüfungen. Bewusst separater Branch, um das laufende Design-Deployment nicht abzubrechen.
