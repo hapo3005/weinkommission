@@ -3,12 +3,14 @@ interface Props {
   title: string;
   description: string;
   canonicalPath?: string;
+  themeColor?: string;
 }
 
 const {
   title,
   description,
-  canonicalPath = '/weinkommission/'
+  canonicalPath = '/weinkommission/',
+  themeColor = '#35545e'
 } = Astro.props;
 
 const canonical = new URL(canonicalPath, 'https://hapo3005.github.io').toString();
@@ -21,7 +23,7 @@ const base = import.meta.env.BASE_URL;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#35545e" />
+    <meta name="theme-color" content={themeColor} />
     <meta name="description" content={description} />
     <meta name="robots" content="noindex,nofollow,noarchive" />
     <meta property="og:type" content="website" />
