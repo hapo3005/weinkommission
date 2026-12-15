@@ -4,7 +4,7 @@ const grapes=['Riesling','Müller-Thurgau','Weißburgunder','Grauburgunder','Sp�
 const years=Array.from({length:27},(_,i)=>new Date().getFullYear()-i);
 ---
 <div class="grower-offer" data-grower-offer data-base={base}>
- <div class="go-account"><div><span class="wp-overline">DEMO-BETRIEB / STAMMDATEN</span><strong data-go-business>Testbetrieb wird geladen …</strong><p>Die Betriebsdaten werden aus dem vorhandenen Demo-Profil übernommen. Keine echte Anmeldung.</p></div><a href={base+'winzer/registrieren/'}>Anderen Zugang wählen →</a></div>
+ <div class="go-account"><div><span class="wp-overline">DEMO-BETRIEB / STAMMDATEN</span><strong data-go-business>Testbetrieb wird geladen …</strong><p>Die Betriebsdaten werden aus dem vorhandenen Demo-Profil übernommen. Keine echte Anmeldung.</p></div><a href={base+'winzer/registrieren/'}>Anderen Zugang wählen</a></div>
  <form id="go-form" novalidate>
  <div class="go-form-top"><div><span class="wp-overline" data-go-step-label>GRUNDANGABEN</span><h3 data-go-heading>Ihre Weinpartie</h3></div><button class="go-text-button" type="button" data-go-example>Beispiel ausfüllen</button></div>
  <div data-go-step="1">
@@ -17,7 +17,7 @@ const years=Array.from({length:27},(_,i)=>new Date().getFullYear()-i);
  <label>Herkunft *<select name="origin" required><option value="">Bitte auswählen</option>{['Mosel','Saar','Ruwer','Obermosel','Moseltor','Bernkastel','Burg Cochem','Andere Herkunft'].map(g=><option>{g}</option>)}</select></label>
  <label>Verfügbare Menge *<input name="quantity" type="number" min="0.01" max="1000000000" step="any" placeholder="25000" required/></label>
  <label>Einheit<select name="unit"><option value="l">Liter (l)</option><option value="hl">Hektoliter (hl)</option></select></label>
- </div><div class="go-actions g-submit-row"><button class="re-button re-button-primary" type="submit">Partie in der Demo melden →</button><button class="go-secondary" type="button" data-go-next>Weitere Angaben ergänzen (optional)</button></div></div>
+ </div><div class="go-actions g-submit-row"><button class="re-button re-button-primary" type="submit">Partie in der Demo melden</button><button class="go-secondary" type="button" data-go-next>Weitere Angaben ergänzen (optional)</button></div></div>
  <div data-go-step="2" hidden>
  <p class="go-help">Alle Angaben hier sind optional. Unbekannte Werte einfach frei lassen.</p>
  <div class="go-grid">
@@ -37,10 +37,10 @@ const years=Array.from({length:27},(_,i)=>new Date().getFullYear()-i);
  <label class="go-check go-wide"><input name="analysisConfirmed" type="checkbox"/> Analytik im Demo-Fall bestätigt</label>
  <label class="go-check go-wide"><input name="treatmentsConfirmed" type="checkbox"/> Behandlungen im Demo-Fall bestätigt</label>
  <label class="go-check go-wide"><input name="volumeConfirmed" type="checkbox"/> Aktuelle Menge im Demo-Fall bestätigt</label>
- </div><div class="go-actions"><button class="go-secondary" type="button" data-go-back>← Zurück</button><button class="re-button re-button-primary" type="submit">Partie in der Demo melden →</button></div>
+ </div><div class="go-actions"><button class="go-secondary" type="button" data-go-back>Zurück</button><button class="re-button re-button-primary" type="submit">Partie in der Demo melden</button></div>
  </div><p class="go-error" data-go-error role="alert"></p>
  </form>
- <div data-go-success hidden class="go-success" tabindex="-1" role="status"><p class="wp-overline">LOKAL GESPEICHERT / DEMO</p><h3 data-go-success-title>Partie gemeldet.</h3><p data-go-success-copy></p><div class="go-actions"><a class="re-button re-button-primary" data-go-portal href={base+'winzer/'}>Im Winzerportal ansehen →</a><button type="button" class="go-secondary" data-go-new>Weitere Partie melden</button></div></div>
+ <div data-go-success hidden class="go-success" tabindex="-1" role="status"><p class="wp-overline">LOKAL GESPEICHERT / DEMO</p><h3 data-go-success-title>Partie gemeldet.</h3><p data-go-success-copy></p><div class="go-actions"><a class="re-button re-button-primary" data-go-portal href={base+'winzer/'}>Im Winzerportal ansehen</a><button type="button" class="go-secondary" data-go-new>Weitere Partie melden</button></div></div>
  <details class="go-saved"><summary>Meine gemeldeten Testpartien anzeigen</summary><p class="go-help">Hier können Sie eigene Meldungen bearbeiten oder zurückziehen. Gespeichert nur in diesem Browser.</p><div data-go-lots></div><p data-go-status role="status"></p></details>
  <noscript>Für die Demo-Partiemeldung wird JavaScript benötigt.</noscript>
 </div>

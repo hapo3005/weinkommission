@@ -7,6 +7,6 @@ const steps=[
 ];
 ---
 <div class="wp-process">
- {steps.map((s,i)=><details open={i===0}><summary><span class="wp-step-index">0{i+1}</span><span>{s.title}</span><span class="wp-plus" aria-hidden="true">+</span></summary><p>{s.body}</p></details>)}
+ {steps.map((s,i)=><details open={i===0}><summary><span>{s.title}</span><span class="wp-plus" aria-hidden="true">+</span></summary><p>{s.body}</p></details>)}
  <p class="wp-muted">Orientierung zum typischen Vermittlungsablauf; keine Zusage einzelner Leistungen oder Fristen.</p>
 </div>

@@ -22,10 +22,10 @@ const resources=[
   <div class="ge-hero-copy">
    <nav class="ge-crumb" aria-label="Brotkrumennavigation"><a href={base}>Startseite</a><span aria-hidden="true">/</span><span aria-current="page">Für Erzeuger</span></nav>
    <div class="ge-hero-content" data-ge-enter>
-    <h1 id="ge-title">Weinvermittlung für Erzeuger<span class="ge-dot">.</span></h1>
+    <h1 id="ge-title">Weinvermittlung für Erzeuger</h1>
     <p>Wir verbinden Ihre Fassweinpartien mit dem Bedarf professioneller Abnehmer. Von der Mosel aus, mit persönlicher Abstimmung von Menge, Qualität und Konditionen.</p>
-    <a class="ge-button" href={base+'erzeuger/partie/'}>Wein anbieten <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
-    <p class="ge-small">Fünf Grundangaben genügen für die erste Meldung.</p><a class="ge-portal-link" href={base+"winzer/"}>Bereits Partner? Zum Winzerportal <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+    <a class="ge-button" href={base+'erzeuger/partie/'}>Wein anbieten </a>
+    <p class="ge-small">Fünf Grundangaben genügen für die erste Meldung.</p><a class="ge-portal-link" href={base+"winzer/"}>Bereits Partner? Zum Winzerportal </a>
    </div>
 
   </div>
@@ -36,27 +36,27 @@ const resources=[
  </section>
  <section class="ge-paths" id="partie" aria-labelledby="ge-path-title">
   <h2 id="ge-path-title">Partner der Weinkommission</h2>
-  <div class="ge-path-list">{links.map(l=><a href={base+l.href}><div><strong>{l.title}</strong><p>{l.description}</p></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>)}</div>
+  <div class="ge-path-list">{links.map(l=><a href={base+l.href}><div><strong>{l.title}</strong><p>{l.description}</p></div></a>)}</div>
  </section>
  <section class="ge-story" aria-labelledby="ge-story-title">
   <div class:list={['ge-story-image',{'ge-image-fallback':!grapes}]}>
    {grapes?<img src={grapes} alt="Rieslingtrauben an der Mosel" width="636" height="960" loading="lazy" decoding="async"/>:<span class="ge-fallback-type" aria-hidden="true">Riesling.</span>}
   </div>
   <div class="ge-story-content">
-   <h2 id="ge-story-title">Von der Weinpartie zur Vermittlung.</h2>
+   <h2 id="ge-story-title">Ablauf der Weinvermittlung</h2>
    <p>Sie geben uns die Eckdaten Ihres Weins. Wir gleichen diese mit den Anforderungen professioneller Abnehmer ab und besprechen mit Ihnen die weiteren Schritte.</p>
    <ol class="ge-steps">
-    <li><span>1</span><div><strong>Partie melden</strong><p>Rebsorte, Jahrgang, Herkunft und Menge erfassen.</p></div></li>
-    <li><span>2</span><div><strong>Bedarf abgleichen</strong><p>Passende Qualitäten, Bemusterung und Konditionen abstimmen.</p></div></li>
-    <li><span>3</span><div><strong>Abwicklung vereinbaren</strong><p>Lieferfenster, Rückmeldungen und Unterlagen koordinieren.</p></div></li>
+    <li><div><strong>Partie melden</strong><p>Rebsorte, Jahrgang, Herkunft und Menge erfassen.</p></div></li>
+    <li><div><strong>Bedarf abgleichen</strong><p>Passende Qualitäten, Bemusterung und Konditionen abstimmen.</p></div></li>
+    <li><div><strong>Abwicklung vereinbaren</strong><p>Lieferfenster, Rückmeldungen und Unterlagen koordinieren.</p></div></li>
    </ol>
-   <a class="ge-text-link" href={base+'erzeuger/service/#ablauf'}>Vermittlungsablauf ansehen <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+   <a class="ge-text-link" href={base+'erzeuger/service/#ablauf'}>Vermittlungsablauf ansehen </a>
   </div>
  </section>
  <section class="ge-resources" aria-labelledby="ge-resources-title">
   <div><h2 id="ge-resources-title">Markt & Service</h2><p>Marktinformationen und praktische Werkzeuge für Ihre Vermarktung.</p></div>
-  <div class="ge-resource-list">{resources.map(r=><a href={base+r.href}><div><strong>{r.title}</strong><span>{r.description}</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>)}</div>
+  <div class="ge-resource-list">{resources.map(r=><a href={base+r.href}><div><strong>{r.title}</strong><span>{r.description}</span></div></a>)}</div>
  </section>
- <section class="ge-close" aria-labelledby="ge-close-title"><div><h2 id="ge-close-title">Ihr persönlicher Kontakt</h2><p>Fragen zu Ihrer Partie oder zur Zusammenarbeit? Nutzen Sie die Rückruf-Demo.</p></div><a class="ge-button" href={base+'erzeuger/service/#kontakt'}>Kontakt & Rückruf <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></section>
+ <section class="ge-close" aria-labelledby="ge-close-title"><div><h2 id="ge-close-title">Ihr persönlicher Kontakt</h2><p>Fragen zu Ihrer Partie oder zur Zusammenarbeit? Nutzen Sie die Rückruf-Demo.</p></div><a class="ge-button" href={base+'erzeuger/service/#kontakt'}>Kontakt & Rückruf </a></section>
  {(landscape||grapes)&&<p class="ge-credits">Bildnachweise: {landscape&&<><a href="https://commons.wikimedia.org/wiki/File:Piesport2.jpg">Piesport, Rauenstein, CC BY-SA 3.0</a></>}{landscape&&grapes&&' · '}{grapes&&<a href="https://commons.wikimedia.org/wiki/File:Wine_grapes_Mosel_2018_(1).jpg">Rieslingtrauben, Peulle, CC0</a>} · Illustrative Regionalfotografie, keine eigenen Betriebsaufnahmen.</p>}
 </PublicLayout>
