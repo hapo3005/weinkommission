@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CaseDesk from '../components/CaseDesk.astro';
 import RoleContextBar from '../components/RoleContextBar.astro';
 import '../styles/external-roles.css';
 import '../styles/brand-final.css';
@@ -173,7 +174,8 @@ const coveragePercent = Math.round(model.coverage * 100);
           </article>
         </div>
       </section>
-    </main>
+    <div id="gemeinsame-vorgaenge"><CaseDesk role="buyer" compact={true}/></div>
+</main>
   </div>
 
   <script>

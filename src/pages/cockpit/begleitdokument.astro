@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CaseDesk from '../../components/CaseDesk.astro';
 import RoleContextBar from '../../components/RoleContextBar.astro';
 import '../../styles/cockpit.css';
 import '../../styles/brand-final.css';
@@ -314,7 +315,8 @@ const base = import.meta.env.BASE_URL;
 
       <div class="toast" role="status" aria-live="polite" data-toast></div>
 
-    </main>
+    <div id="gemeinsame-vorgaenge"><CaseDesk role="internal" compact={true}/></div>
+</main>
   </div>
 
   <script>

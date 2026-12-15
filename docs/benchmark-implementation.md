@@ -59,3 +59,12 @@ Aufgabenorientierter Einstieg, vorhandene Registrierung und Winzerportal verlink
 
 ## Mosel-Editorial / Erzeuger
 Gezielter visueller Umbau nach den öffentlich zugänglichen Taste- und Impeccable-Designregeln; Details in docs/grower-design.md. Unveränderte Demo-Funktionalität, verifizierte Bildquellen, lokale Schriften. Keine visuelle Abnahme behauptet.
+
+## Bedarfsübergreifende Vermittlungsplanung
+Operative Oberfläche mit dem bestehenden lokalen Demo-Partienbestand und akzeptierten Demo-Bedarfen; zusätzliche gekennzeichnete Modellkellerei. Prioritätsabhängige Mengenplanung ohne doppelte Literzuordnung innerhalb eines Plans, Prüfung vorhandener Grundkriterien und Rückmeldungen, Verbot von Teilmengen bei entsprechender Angabe, nachvollziehbare Nichtzuordnung, CSV-Export. Keine echte Reservierung, keine fachliche Qualitätsfreigabe, kein Versand. Bestehende Einzelbedarfsansicht bleibt separat. Neue Rechen- und Browserprüfungen. Bewusst separater Branch, um das laufende Design-Deployment nicht abzubrechen.
+
+## Gemeinsamer Demo-Vorgang
+Ein Planvorschlag kann als lokaler Vorgang übernommen werden. Restbestand und Restbedarf werden um seine Sollmenge reduziert; bei Konflikten keine weitere Planung. Rollenbezogene Aufgaben: Winzer bestätigt, Kommission prüft und setzt Modellkonditionen, Fahrer bestätigt Abholung, Abnehmer Empfang, Kommission berechnet Provision. Bei Mengenabweichungen keine automatische Abrechnung. Transportentwurf als eindeutig ungültige Textdatei, gemeinsame Historie, Betriebsaktenintegration und interner Bestands-/Nachfragevergleich. Öffentliche Marktseite zeigt getrennte fiktive aggregierte Angebote und Bedarfe. Keine echten Reservierungen, Rechnungen, Transporte oder Nachrichten; alte Modellabläufe bleiben getrennt. Browser- und Rechentests ergänzt; Ausführung und visuelle Freigabe offen.
+
+## Persönliche Zollkompetenz als Differenzierungsmerkmal
+Auf Auftraggeberangabe vom 15.12.2026 ergänzt: Nadine bringt Fachkenntnisse in Zollangelegenheiten ein. Diese reale Teamkompetenz wird getrennt von den fiktiven Teamrollen auf der Unternehmensseite beschrieben und auf Startseite, Abnehmerseite, Handelswerkzeugen und englischer Seite verlinkt. Keine erfundenen Zertifikate oder verbindliche Zollvertretungszusagen. Perspektivisch Zoll- und Dokumentenprüfung durch Nadine in internationalen Vorgängen; die jetzige Ergänzung ist redaktionell, kein automatisiertes Zollsystem.

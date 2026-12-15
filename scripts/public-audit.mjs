@@ -50,3 +50,5 @@ for(const path of ['src/pages/index.astro','src/pages/erzeuger.astro','src/pages
  const s=read(path);assert.ok(!/<(?:p|span|strong)\b[^>]*>\s*0[1-9]\s*[\/·]\s*/u.test(s),'Decorative heading number: '+path);}
 assert.ok(!read('src/pages/cockpit/begleitdokument.astro').includes('<span>01</span>'),'Decorative document workflow number');
 console.log('Editorial reduction source checks passed.');
+
+for(const page of ['index','unternehmen','weinbeschaffung','handel','en'])assert.ok(read('src/pages/'+page+'.astro').includes('Nadine'),'Customs expertise missing: '+page);

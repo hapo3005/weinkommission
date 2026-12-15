@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CaseDesk from '../components/CaseDesk.astro';
 import RoleContextBar from '../components/RoleContextBar.astro';
 import '../styles/winzer-portal-v2.css';
 
@@ -179,7 +180,8 @@ const base = import.meta.env.BASE_URL;
           <a href={`${base}winzer/profil/`} data-profile-route data-profile-link>Betriebsprofil öffnen</a>
         </div>
       </section>
-    </main>
+    <div id="gemeinsame-vorgaenge"><CaseDesk role="grower" compact={true}/></div>
+</main>
 
     <nav class="grower-bottom-nav" aria-label="Winzerportal Navigation">
       <a href="#overview" class="active"><span>⌂</span><small>Übersicht</small></a>
