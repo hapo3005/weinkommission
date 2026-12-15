@@ -586,3 +586,9 @@ body[data-wp-surface="operate"] .demo-role .role-kicker{background:transparent!i
 body[data-wp-surface="operate"] :is(.data-reuse,.empty-state){background:#fff!important}
 body[data-wp-surface="operate"] .allocation-data-row{cursor:default}
 @media(max-width:700px){body[data-wp-surface="operate"] .flow-strip{grid-template-columns:1fr 1fr}}
+
+/* Address the remaining contrast failures reported by run 49548775137. */
+body[data-wp-surface="operate"] .partner-cooperation em.other{background:#DDE4E8!important;color:#0B3149!important;opacity:1!important}
+body[data-wp-surface="operate"] .profile-back{color:#0B3149!important;opacity:1!important;background:#fff}
+body[data-wp-surface="operate"] .timeline .future{opacity:1!important;color:#0B3149!important}
+body[data-wp-surface="operate"] .timeline .future :is(span,strong,small){color:#0B3149!important;opacity:1!important}

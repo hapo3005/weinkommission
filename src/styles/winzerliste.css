@@ -37,7 +37,7 @@
 .partner-identity>small:last-child{margin-top:7px;color:var(--muted);font-size:8px}
 .partner-cooperation{padding-left:16px;border-left:1px solid var(--line)}
 .partner-cooperation em{display:inline-flex;padding:6px 8px;font-style:normal;font-size:8px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--line)}
-.partner-cooperation em.blueband{background:#e3e9e9;color:#35545e}.partner-cooperation em.other{background:#e7ebe8;color:#65767b}
+.partner-cooperation em.blueband{background:#e3e9e9;color:#35545e}.partner-cooperation em.other{background:#DDE4E8;color:#0B3149}
 .partner-cooperation>small:last-child{margin-top:6px;color:var(--muted);font-size:8px}
 .current-process{padding:13px 14px;background:#f6f5f0;border:1px solid var(--line)}
 .process-heading{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;padding-bottom:10px;border-bottom:1px solid var(--line)}

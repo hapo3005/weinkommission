@@ -46,3 +46,6 @@ Entfernt: wiederholte Pfeile in Beschriftungen, dekorative Ablaufziffern in der 
 
 ## Sichtbare Version und Reduktions-Regression
 Die letzte bestätigte Live-Version vor dieser Korrektur war c972a50; nachfolgende Deployments waren fehlgeschlagen oder abgebrochen. Eine GitHub-Änderung ist keine Veröffentlichung. Jede HTML-Seite enthält nun wp-build mit der Commit-ID der CI. Die Browserprüfung kontrolliert sichtbare Link-/Buttontexte, dekorative Abschnittszähler, Pfeile aus CSS-Pseudoelementen und SVGs in Hauptaktionen. Startseiten-CTAs müssen exakt die zwei Textbeschriftungen ohne SVG enthalten. Rechtsseiten, Profilrubriken und Dokumentnavigation zusätzlich bereinigt. Funktionale Plus/Minus-, Status-, Such- und Menüzeichen bleiben zulässig. Keine Aussage über die visuelle Abnahme, bevor die tatsächlich ausgelieferte Version geprüft wurde.
+
+## Korrekturlauf e0ecb4d / 15.12.2026
+116 Prüfungen, 8 Befunde; ausschließlich Farbkontraste auf zwei operativen Seiten über vier Viewports. Keine Pfeil-/Zähler-Regressionsbefunde und keine weiteren Funktionsfehler protokolliert. Korrigiert: sonstige Partnerkategorie, Rücklink und zukünftiger Timeline-Eintrag. Browser-Gate unverändert; erneute Ausführung und Deployment müssen noch bestätigt werden.
