@@ -1,0 +1,40 @@
+# Benchmark implementation — 15.12.2026
+Reference principles, not copied layouts or a claimed measured competitor ranking. Current public release remains a preview.
+| Reference | Implemented transfer or remaining gap |
+|---|---|
+| Kollmann | Separate grower/buyer service pages; actual firm-specific specialties still unconfirmed |
+| Stern | Family/company narrative remains blocked pending confirmed history |
+| Anton | Professional profile remains blocked pending confirmed biography |
+| Wine in Bulk | English entry page; full translation pending |
+| Ciatti | Dated, sourced market overview, interpretation, limits |
+| VINEX | Structured offer/demand draft; real trading and auth pending |
+| Liv-ex | Proportional market comparison graphic and clear data provenance |
+| iDealwine | Structured customer input and downloadable draft |
+| WineTerm | Market explanation and expandable questions |
+| Berry Bros. & Rudd | Consistent identity; historical storytelling pending verified history |
+| Rosenthal | Documentary regional imagery concept; original business portraits pending |
+| Wilson Daniels | Photography-led entry cards, controlled crop and contrast; visual review pending |
+| Vintner | Clear headline and restrained visual system |
+| Triage Wines | Individual audience landing pages |
+| CrowdFarming.Wine | Focused offer and demand journeys |
+| Vine Trail | Explicit professional buyer language |
+| Two Hands Wines | Regional hero imagery, no invented winery story |
+| Rutherford Ranch | Shared public layout and brand system; legacy demo styling excluded |
+| TAMIS | Editorial line/grid system; final proprietary motif pending |
+| Frey Commodities | Trading-oriented typography, tighter hierarchy and disciplined spacing |
+| GSA | Restrained accent and stable brand colors; final logo pending |
+| Almora Trading | Shared public components and navigation |
+| Neveling Handels | Public brand consistency; business stationery pending |
+| Terra Nuova | Clear corporate messaging, English entry |
+| Olam | Separation of corporate and market content |
+| Sustainability Solutions Group | Reusable editorial rules; brand assets pending |
+| Pictet | Spacious editorial sections, readable source-linked market analysis |
+| Maersk | Guided customer pathways; real service execution pending |
+| Stripe | Direct task-oriented calls to action, form transparency, keyboard details |
+| NBWA | Accessible industry context and practical market explanation |
+## Actual implementation
+- Hero, navigation, audience entry cards, editorial spacing, market figure, public page introductions, FAQs and footer.
+- Four approved colors unchanged; no unverified company facts added.
+- Media pipeline retries original image if a thumbnail is unavailable, with size and JPEG validation.
+- Existing inquiry drafts remain local; no claim of authenticated access or real submission.
+- No visual browser acceptance or Lighthouse data. No claim that these changes equal or surpass the referenced sites.

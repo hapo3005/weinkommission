@@ -14,12 +14,16 @@ for(const [file,out,width] of assets){
  const name=file.replaceAll(' ','_');
  const hash=createHash('md5').update(name).digest('hex');
  const encoded=encodeURIComponent(name);
- const url='https://upload.wikimedia.org/wikipedia/commons/thumb/'+hash[0]+'/'+hash.slice(0,2)+'/'+encoded+'/'+width+'px-'+encoded;
- try{
+ const root='https://upload.wikimedia.org/wikipedia/commons/';
+ const suffix=hash[0]+'/'+hash.slice(0,2)+'/'+encoded;
+ const urls=[root+'thumb/'+suffix+'/'+width+'px-'+encoded,root+suffix];
+ let prepared=false;
+ for(const url of urls){try{
   const response=await fetch(url,{headers:{'User-Agent':'WeinkommissionPornWebsite/1.0 (https://github.com/hapo3005/weinkommission; public site image preparation)'},signal:AbortSignal.timeout(12000)});
   if(!response.ok)throw Error('HTTP '+response.status);
   const bytes=Buffer.from(await response.arrayBuffer());
   if(bytes.length<5000||bytes.length>3000000||bytes[0]!==255||bytes[1]!==216)throw Error('invalid JPEG');
-  await writeFile(path,bytes);console.log('Prepared '+out+' '+bytes.length+' bytes');
- }catch(e){console.warn('Optional media unavailable: '+out+' — '+e.message+'. Solid-color fallback will be rendered.');}
+  await writeFile(path,bytes);console.log('Prepared '+out+' '+bytes.length+' bytes');prepared=true;break;
+ }catch(e){console.warn('Media attempt failed: '+out+' — '+e.message);}}
+ if(!prepared)console.warn('Optional media unavailable: '+out+'. Solid-color fallback will be rendered.');
 }

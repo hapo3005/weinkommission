@@ -1,0 +1,12 @@
+---
+import {market} from '../data/public-market';
+const rows=[{year:'2025',amount:'743.400',percent:100,estimate:false},{year:'2026',amount:'610.000',percent:610000/743400*100,estimate:true}];
+---
+<figure class="market-figure" aria-labelledby="market-figure-title">
+ <figcaption id="market-figure-title"><span class="ed-label">MARKTINDIKATOR / MOSEL</span><strong>Weinmosternte im Vergleich</strong><span>Hektoliter · 2025 endgültig, 2026 Schätzung</span></figcaption>
+ <div class="market-bars">
+ {rows.map(r=><div class:list={['market-bar-row',{'is-estimate':r.estimate}]}><span>{r.year}</span><div class="market-bar-track"><div class="market-bar-fill" style={'--bar-width:'+r.percent+'%'}></div></div><strong>{r.amount} <small>hl</small></strong></div>)}
+ </div>
+ <div class="market-figure-bottom"><div><strong>−17,9 %</strong><span>Rechnerischer Unterschied zum Vorjahr</span></div><p>Erntemenge ist kein Preisindikator für eine einzelne Partie. 2026: Schätzung, kein endgültiges Ergebnis.</p></div>
+ <p class="market-attribution">Quelle: <a href={market.destatis}>Destatis</a> · <a href={market.dwi}>DWI</a> · Stand {market.checked}</p>
+</figure>

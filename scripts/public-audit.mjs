@@ -9,3 +9,6 @@ assert.ok(read('src/components/InquiryDraft.astro').includes("Es wurde nichts ve
 assert.ok(read('src/layouts/BaseLayout.astro').includes('noindex,nofollow,noarchive'),'Preview indexing protection missing');
 assert.ok(!home.includes('cockpit/'),'Public homepage links to internal demo');
 console.log('Public structural checks passed. Browser, security and accessibility audit still required.');
+assert.ok(home.includes('MarketFigure'),'Market figure missing');
+assert.ok(home.includes('editorial.css'),'Editorial system missing');
+assert.ok(read('src/components/MarketFigure.astro').includes('610000/743400'),'Market ratio missing');
